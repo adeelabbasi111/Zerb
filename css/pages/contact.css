@@ -1,346 +1,322 @@
-/* contact.css */
+/* ============================================================================
+   ZERB CONTACT & ENGAGEMENT STYLESHEET (v5.0 — Awwwards Atelier Edition)
+   Atelier Brief Form, Open Hairline Direct Coordinates, Engagement Tiers &
+   Hairline Guarantee Ledger
+   ============================================================================ */
+
 .contact-hero {
-    min-height: 50vh;
-    padding-top: 160px;
-    padding-bottom: 4rem;
+  padding: clamp(106px, 11.5vh, 134px) 0 clamp(48px, 6vw, 80px);
+  background: radial-gradient(ellipse 65% 45% at 78% 12%, rgba(200, 157, 108, 0.08), transparent 70%), var(--bg-primary);
 }
 
 .contact-hero .section-header {
-    margin-bottom: 4rem;
-    max-width: 800px;
+  max-width: 780px;
+  margin-bottom: clamp(24px, 3vw, 38px);
+}
+
+.contact-hero .section-header p {
+  margin-top: var(--space-3);
 }
 
 .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: start;
+}
+
+.contact-form-panel {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, rgba(24, 18, 13, 0.9) 0%, rgba(11, 8, 6, 0.97) 100%);
+  border: 1px solid var(--hairline-strong);
+  border-top-color: var(--glass-highlight);
+  box-shadow: var(--shadow-luxury);
 }
 
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+.contact-status-banner {
+  margin-top: var(--space-4);
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 12, 9, 0.94);
+  border: 1px solid var(--hairline-strong);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
-/* Base form elements are handled by components.css, but we can override or add specific styles */
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+.contact-status-banner.is-success {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.08);
 }
 
-.form-input, .form-select, .form-textarea {
-    width: 100%;
-    background: linear-gradient(135deg, rgba(29, 22, 17, 0.6) 0%, rgba(20, 15, 11, 0.8) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
-    border-top: 1px solid var(--glass-highlight);
-    padding: 1.1rem 1.25rem;
-    color: var(--text-primary);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    transition: all 0.3s var(--ease-framer);
-    border-radius: var(--radius-md, 8px);
+.contact-status-banner.is-error {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.08);
+  color: var(--danger);
 }
 
-.form-textarea {
-    min-height: 150px;
-    resize: vertical;
-}
-
-.form-input:focus, .form-select:focus, .form-textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 20px var(--accent-subtle);
-    background: rgba(29, 22, 17, 0.85);
-}
-
-.form-input.error, .form-select.error, .form-textarea.error {
-    border-color: #ef4444;
-}
-
-.error-message {
-    color: #ef4444;
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-    display: none;
-}
-
+/* Open Hairline Sidebar */
 .contact-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    padding: 2.5rem;
-    background: linear-gradient(135deg, rgba(29, 22, 17, 0.7) 0%, rgba(20, 15, 11, 0.85) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    border-top: 1px solid var(--glass-highlight);
-    border-radius: var(--radius-lg, 12px);
-    box-shadow: var(--shadow-luxury);
-    height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
-.contact-info-block {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+.sidebar-hairline-block {
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: var(--space-5);
+}
+
+.contact-info-row {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .contact-link {
-    color: var(--text-primary);
-    text-decoration: none;
-    transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 6px;
+  transition: color var(--duration-fast) ease, transform var(--duration-fast) var(--ease-expo);
 }
 
 .contact-link:hover {
-    color: var(--accent);
+  color: var(--accent-warm);
+  transform: translateX(5px);
 }
 
 .social-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .social-link {
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 0.3s ease;
-    width: fit-content;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(200, 157, 108, 0.07);
+  border: 1px solid rgba(200, 157, 108, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-hover);
+  transition: all var(--duration-fast) ease;
 }
 
 .social-link:hover {
-    color: var(--accent);
+  background: var(--accent-hover);
+  color: var(--bg-void);
+  border-color: transparent;
 }
 
-.success-message {
-    padding: 4rem 2rem;
-    text-align: center;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
+.onboarding-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
 }
 
-.success-message.hidden {
-    display: none;
+.onboarding-step {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
-/* Desktop */
-@media (min-width: 992px) {
-    .contact-grid {
-        grid-template-columns: 60% 1fr;
-        gap: 6rem;
-    }
-    
-    .form-row {
-        grid-template-columns: 1fr 1fr;
-    }
+.onboarding-step-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
 }
 
-/* ============================================================================
-   TIER 2: PROJECT ENGAGEMENT MODELS
-   ============================================================================ */
-.engagement-models-section {
-    padding: var(--space-12) 0;
-    border-top: 1px solid var(--border-subtle);
-}
-
-.engagement-models-header {
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto var(--space-8);
-}
-
+/* 2. ENGAGEMENT MODELS */
 .engagement-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-}
-
-@media (min-width: 992px) {
-    .engagement-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--space-6);
-    }
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
 }
 
 .engagement-card {
-    background: linear-gradient(135deg, rgba(29, 22, 17, 0.75) 0%, rgba(20, 15, 11, 0.9) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
-    border-top: 1px solid var(--glass-highlight);
-    border-radius: var(--radius-xl, 18px);
-    padding: var(--space-8);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: all 0.4s var(--ease-framer);
-    position: relative;
-    overflow: hidden;
-}
-
-.engagement-card:hover {
-    border-color: var(--glass-border-hover);
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-luxury-hover);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(26px, 3vw, 36px);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, rgba(22, 16, 12, 0.85) 0%, rgba(10, 8, 6, 0.96) 100%);
+  border: 1px solid var(--hairline);
+  border-top-color: var(--glass-highlight);
+  transition: transform var(--duration-base) var(--ease-expo), border-color var(--duration-fast) ease;
 }
 
 .engagement-card.featured {
-    border-color: rgba(200, 157, 108, 0.4);
-    box-shadow: 0 0 30px rgba(200, 157, 108, 0.12);
+  border-color: rgba(223, 186, 143, 0.48);
+  background: linear-gradient(155deg, rgba(36, 26, 17, 0.92) 0%, rgba(12, 9, 7, 0.98) 100%);
+  box-shadow: var(--shadow-luxury);
 }
 
-.engagement-card.featured::before {
-    content: "MOST REQUESTED";
-    position: absolute;
-    top: 14px;
-    right: -32px;
-    background: var(--accent);
-    color: #0A0806;
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    padding: 4px 36px;
-    transform: rotate(45deg);
+.engagement-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--glass-border-hover);
+}
+
+.engagement-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: var(--space-4);
 }
 
 .engagement-badge {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.engagement-recommended-pill {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg var(--in-oklab), var(--accent-warm), var(--accent));
+  color: var(--bg-void);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .engagement-title {
-    font-family: var(--font-headline);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: var(--space-3);
+  font-family: var(--font-headline);
+  font-size: 1.38rem;
+  line-height: 1.26;
+  color: var(--text-primary);
+  margin-bottom: 12px;
 }
 
 .engagement-desc {
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: var(--space-6);
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-5);
 }
 
 .engagement-features-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--space-6) 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--space-6);
+  flex-grow: 1;
 }
 
 .engagement-feature-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    font-size: 0.84375rem;
-    color: var(--text-primary);
-    line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.45;
 }
 
-.engagement-feature-item span:first-child {
-    color: var(--accent);
-    font-weight: 700;
-    flex-shrink: 0;
+.engagement-feature-item .check {
+  color: var(--accent-emerald);
+  font-weight: 700;
 }
 
 .engagement-meta {
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
 }
 
 .engagement-timing {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+  letter-spacing: 0.06em;
 }
 
-/* ============================================================================
-   TIER 3: GUARANTEES & ENGAGEMENT SLA
-   ============================================================================ */
-.guarantees-section {
-    padding: var(--space-12) 0;
-    border-top: 1px solid var(--border-subtle);
-    background: rgba(14, 11, 8, 0.4);
-}
-
+/* 3. HAIRLINE GUARANTEES LEDGER (Zero Heavy Box Soup) */
 .guarantees-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-}
-
-@media (min-width: 768px) {
-    .guarantees-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (min-width: 1024px) {
-    .guarantees-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .guarantee-card {
-    background: rgba(20, 15, 11, 0.7);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-md, 8px);
-    padding: var(--space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    transition: all 0.3s ease;
+  padding: clamp(26px, 3vw, 40px) clamp(18px, 2.2vw, 28px);
+  border-right: 1px solid var(--hairline);
 }
 
-.guarantee-card:hover {
-    border-color: var(--accent-subtle);
-    background: rgba(29, 22, 17, 0.75);
-}
+.guarantee-card:first-child { padding-left: 0; }
+.guarantee-card:last-child  { border-right: none; padding-right: 0; }
 
-.guarantee-icon {
-    font-size: 1.5rem;
-    color: var(--accent);
-    line-height: 1;
+.guarantee-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-subtle);
+  border: 1px solid rgba(200, 157, 108, 0.28);
+  color: var(--accent-warm);
+  margin-bottom: var(--space-4);
 }
 
 .guarantee-title {
-    font-family: var(--font-headline);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text-primary);
+  font-family: var(--font-headline);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
 }
 
 .guarantee-desc {
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
+  font-size: 0.9125rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1080px) {
+  .engagement-grid { grid-template-columns: 1fr; }
+  .guarantees-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guarantee-card {
+    padding: 24px 16px !important;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .guarantee-card:nth-child(odd) { border-right: 1px solid var(--hairline); padding-left: 0 !important; }
+  .guarantee-card:nth-last-child(-n+2) { border-bottom: none; }
+}
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .contact-hero { padding: 108px 0 44px; }
+  .form-row { grid-template-columns: 1fr; }
+  .guarantees-grid { grid-template-columns: 1fr; }
+  .guarantee-card { border-right: none !important; padding: 22px 0 !important; border-bottom: 1px solid var(--hairline) !important; }
+  .guarantee-card:last-child { border-bottom: none !important; }
 }

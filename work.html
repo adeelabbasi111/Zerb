@@ -1,347 +1,379 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZERB — Work</title>
-    <meta name="description" content="A curated gallery of ZERB's digital products, platforms, and brand identities.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
-    <link rel="stylesheet" href="css/design-system.css?v=3.0">
-    <link rel="stylesheet" href="css/components.css?v=3.0">
-    <link rel="stylesheet" href="css/layout.css?v=3.0">
-    <link rel="stylesheet" href="css/pages/work.css?v=3.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Work &amp; Production Systems — ZERB</title>
+  <meta name="description" content="Explore ZERB's production portfolio: Web Audio DSP synthesizers, Gemini AI intelligence pipelines, Flask DRM storefronts, C++ CLI cryptography, and physics engines.">
+  <meta name="theme-color" content="#0A0806">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0806' stroke='%23C89D6C' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='32' fill='%23DFBA8F'%3EZ%3C/text%3E%3C/svg%3E">
 
-    <meta name="theme-color" content="#0C0A09">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta property="og:title" content="ZERB — Premium Software House">
-    <meta property="og:description" content="We engineer digital products that move industries.">
-    <meta property="og:image" content="/og-image.jpg">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Lato:wght@300;400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Three.js for WebGL Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/design-system.css?v=5.0">
+  <link rel="stylesheet" href="css/layout.css?v=5.0">
+  <link rel="stylesheet" href="css/components.css?v=5.0">
+  <link rel="stylesheet" href="css/pages/work.css?v=5.0">
 </head>
-<body data-barba="wrapper">
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-    <!-- Page Transition Overlay -->
-    <div class="page-transition-overlay">
-        <div class="page-transition-logo">ZERB</div>
+  <!-- Floating Architectural Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-brand-group">
+        <a href="index.html" class="brand-logo" aria-label="ZERB Home">ZERB</a>
+        <span class="badge-status" id="nav-status-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Accepting Q1 Projects
+        </span>
+      </div>
+
+      <nav class="nav-links-desktop" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="work.html" class="nav-link" aria-current="page">Work</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer" class="nav-github-pill" aria-label="ZERB GitHub Repositories">
+          <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+          <span class="repo-count">21+</span>
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-contact-nav" data-magnetic>
+          Start a project <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
     </div>
+  </header>
 
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <!-- NAVIGATION (same as index.html) -->
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-        <div class="container nav-inner">
-            <a href="index.html" class="brand-logo">ZERB</a>
-            <div class="nav-links-desktop">
-                <a href="work.html" class="nav-link">Work</a>
-                <a href="services.html" class="nav-link">Services</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="contact.html" class="btn btn-primary btn-contact-nav">Start a project <span class="arrow">→</span></a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-            </button>
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+    <ul class="mobile-menu-links">
+      <li><a href="index.html" class="mobile-menu-link"><span>Home</span><span>01</span></a></li>
+      <li><a href="work.html" class="mobile-menu-link" aria-current="page"><span>Work</span><span>02</span></a></li>
+      <li><a href="services.html" class="mobile-menu-link"><span>Services</span><span>03</span></a></li>
+      <li><a href="about.html" class="mobile-menu-link"><span>About</span><span>04</span></a></li>
+      <li><a href="contact.html" class="mobile-menu-link"><span>Start a Project</span><span>&rarr;</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <!-- 1. WORK HERO -->
+    <section class="work-hero">
+      <img src="assets/images/studio-v5/cap-ai.jpg" alt="" class="work-hero-bg" data-parallax="0.12" fetchpriority="high" width="1920" height="1080" aria-hidden="true">
+      <div class="work-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="work-hero-content">
+          <span class="section-label">Production Engineering Portfolio</span>
+          <h1 class="t-hero">Work that <em class="gold">proves</em> itself.</h1>
+          <p class="t-body-lg">
+            Eight documented software architectures engineered end-to-end — inspect real system diagrams, source repositories, and production runtime decisions.
+          </p>
         </div>
-    </nav>
-    <div class="mobile-overlay" id="mobile-overlay"></div>
-    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile menu">
-        <ul class="mobile-menu-links">
-            <li><a href="work.html" class="mobile-menu-link">Work</a></li>
-            <li><a href="services.html" class="mobile-menu-link">Services</a></li>
-            <li><a href="about.html" class="mobile-menu-link">About</a></li>
-            <li><a href="contact.html" class="mobile-menu-link">Contact</a></li>
-        </ul>
+      </div>
+    </section>
+
+    <!-- 2. FILTERABLE PRODUCTION PORTFOLIO -->
+    <section class="section work-portfolio-section">
+      <div class="container">
+        <div class="work-toolbar-wrap reveal">
+          <div class="work-filters" role="group" aria-label="Filter projects by engineering category">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Systems (08)</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Commerce</button>
+            <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Automation</button>
+            <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Desktop &amp; CLI</button>
+            <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Games &amp; Physics</button>
+          </div>
+          <span class="work-count-note">Click any frame to inspect architecture</span>
+        </div>
+
+        <!-- Flagship Tier -->
+        <div class="work-flagship-section">
+          <article class="project-stack-card work-card reveal" data-category="web">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="beatgrid">
+              <div class="studio-frame-bar">
+                <div class="studio-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="studio-frame-label">FLAGSHIP 01 // WEB AUDIO DSP</span>
+              </div>
+              <div class="studio-frame-viewport">
+                <img src="assets/images/projects/beatgrid-active.png" alt="BeatGrid Web Audio Sampler and 16-Step Sequencer interface" width="760" height="475">
+              </div>
+            </div>
+            <div class="project-stack-content">
+              <div class="project-stack-index">01 / WEB AUDIO DSP ENGINE</div>
+              <h2 class="project-stack-title">BeatGrid &mdash; 16-Pad Sampler &amp; Looper</h2>
+              <p class="project-stack-desc">Sample-accurate digital workstation powered by a dual-timer lookahead scheduler (100ms lookahead / 25ms tick) locked to hardware AudioContext clocks, OfflineAudioContext drum synthesis, and Roger Linn groove swing.</p>
+              <div class="project-stack-tags">
+                <span class="project-stack-tag">Web Audio API</span>
+                <span class="project-stack-tag">OfflineAudioContext</span>
+                <span class="project-stack-tag">Vanilla ES6+</span>
+                <span class="project-stack-tag">Vite</span>
+              </div>
+              <div class="project-stack-links">
+                <button type="button" class="btn btn-outline" data-arch-id="beatgrid">Inspect Architecture</button>
+                <a href="https://github.com/adeelabbasi111/Beat-Grid" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-magnetic>
+                  View Repository <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-stack-card work-card reveal" data-category="ai">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="newsscraper">
+              <div class="studio-frame-bar">
+                <div class="studio-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="studio-frame-label">FLAGSHIP 02 // LLM INTELLIGENCE</span>
+              </div>
+              <div class="studio-frame-viewport">
+                <img src="assets/images/projects/ai-news-scraper.jpg" alt="AI News Research and Content Generator application interface" width="760" height="475">
+              </div>
+            </div>
+            <div class="project-stack-content">
+              <div class="project-stack-index">02 / TOKEN-OPTIMIZED INTELLIGENCE</div>
+              <h2 class="project-stack-title">AI News Research &amp; Content Engine</h2>
+              <p class="project-stack-desc">Full-stack FastAPI synthesis engine automating Google Custom Search aggregation, local Trafilatura HTML sanitization (slashing token payload overhead by 65%), and dual-mode Gemini 2.5 Flash editorial generation.</p>
+              <div class="project-stack-tags">
+                <span class="project-stack-tag">FastAPI</span>
+                <span class="project-stack-tag">Gemini 2.5 Flash</span>
+                <span class="project-stack-tag">Trafilatura</span>
+                <span class="project-stack-tag">SQLAlchemy</span>
+              </div>
+              <div class="project-stack-links">
+                <button type="button" class="btn btn-outline" data-arch-id="newsscraper">Inspect Architecture</button>
+                <a href="https://github.com/adeelabbasi111/News-Scraper" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-magnetic>
+                  View Repository <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Staggered Open Editorial Gallery (03..08) -->
+        <div class="work-bento-grid">
+          <article class="work-bento-card work-card reveal" data-category="web">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="xlovebeatz">
+              <div class="studio-frame-viewport">
+                <img src="assets/images/projects/xlovebeatz-hero.jpg" alt="XLoveBeats Audio Storefront and ReportLab Licensing platform" loading="lazy" width="640" height="400" style="object-position: center 20%;">
+              </div>
+            </div>
+            <div class="work-bento-meta"><span class="work-bento-index">03 // AUDIO STOREFRONT</span></div>
+            <h2 class="work-bento-title">XLoveBeats &mdash; Storefront &amp; PDF DRM</h2>
+            <p class="work-bento-desc">Modular Flask blueprint commerce engine pairing Razorpay payment verification webhooks with tokenized high-res WAV stem vaults and on-demand ReportLab license generation.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Python Flask</span>
+              <span class="tech-tag">Razorpay API</span>
+              <span class="tech-tag">ReportLab DRM</span>
+            </div>
+            <div class="work-bento-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-arch-id="xlovebeatz">Inspect Architecture</button>
+              <a href="https://github.com/adeelabbasi111/XloveBeatz" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Repo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="work-bento-card work-card reveal" data-category="ai">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="whatsapp">
+              <div class="studio-frame-bar">
+                <div class="studio-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="studio-frame-label">KINEMATIC AUTOMATION</span>
+              </div>
+              <div class="studio-frame-viewport">
+                <img src="assets/images/projects/whatsapp-automater.jpg" alt="WhatsApp Automater cubic Bezier kinematic node engine visualization" loading="lazy" width="640" height="400">
+              </div>
+            </div>
+            <div class="work-bento-meta"><span class="work-bento-index">04 // DESKTOP KINEMATICS</span></div>
+            <h2 class="work-bento-title">WhatsApp Automater Engine</h2>
+            <p class="work-bento-desc">Crash-resilient batch outreach system integrating cubic Bezier mouse splines with micro-tremor jitter, Gaussian typing cadence, and SQLite WAL atomic checkpointing.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Python 3.10+</span>
+              <span class="tech-tag">Bezier Curves</span>
+              <span class="tech-tag">SQLite WAL</span>
+            </div>
+            <div class="work-bento-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-arch-id="whatsapp">Inspect Architecture</button>
+              <a href="https://github.com/adeelabbasi111/Whatsapp-Automater" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Repo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="work-bento-card work-card reveal" data-category="systems">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="custportal">
+              <div class="studio-frame-bar">
+                <div class="studio-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="studio-frame-label">SELENIUM 4 + FLASK</span>
+              </div>
+              <div class="studio-frame-viewport">
+                <img src="assets/images/projects/portal.gif" alt="CUST Portal 2.0 academic GPA visualization application" loading="lazy" width="640" height="400">
+              </div>
+            </div>
+            <div class="work-bento-meta"><span class="work-bento-index">05 // WINDOWS ANALYTICS EXE</span></div>
+            <h2 class="work-bento-title">CUST Portal 2.0 &mdash; Academic Visualizer</h2>
+            <p class="work-bento-desc">Zero-install Windows application leveraging headless Selenium 4 WebDriver SSO extraction to render semester GPA projections and attendance charts inside an embedded Flask GUI.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Selenium 4</span>
+              <span class="tech-tag">Flask UI</span>
+              <span class="tech-tag">PyInstaller</span>
+            </div>
+            <div class="work-bento-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-arch-id="custportal">Inspect Architecture</button>
+              <a href="https://github.com/adeelabbasi111/CUST-PORTAL-2.0" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Repo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="work-bento-card work-card reveal" data-category="systems">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="chitchat">
+              <div class="studio-frame-bar">
+                <div class="studio-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="studio-frame-label">C++11 &bull; WIN32 CONSOLE</span>
+              </div>
+              <div class="studio-frame-viewport">
+                <img src="assets/images/projects/chitchat-cli.jpg" alt="Chit-Chat CLI encrypted C++11 terminal messenger" loading="lazy" width="640" height="400">
+              </div>
+            </div>
+            <div class="work-bento-meta"><span class="work-bento-index">06 // SYSTEMS CRYPTOGRAPHY</span></div>
+            <h2 class="work-bento-title">Chit-Chat CLI &mdash; Encrypted Messenger</h2>
+            <p class="work-bento-desc">Zero-dependency C++11 terminal messenger pairing direct Win32 console coordinate UI geometry with multi-pass credential vaulting and encrypted local persistence.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">C++11</span>
+              <span class="tech-tag">Win32 Console</span>
+              <span class="tech-tag">File Vaults</span>
+            </div>
+            <div class="work-bento-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-arch-id="chitchat">Inspect Architecture</button>
+              <a href="https://github.com/adeelabbasi111/Chit-Chat-CLI" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Repo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="work-bento-card work-card reveal" data-category="game">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="breakout">
+              <div class="studio-frame-bar">
+                <div class="studio-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="studio-frame-label">60FPS PHYSICS ENGINE</span>
+              </div>
+              <div class="studio-frame-viewport">
+                <img src="assets/images/projects/breakout.gif" alt="Neon Breakout arcade game with deterministic AABB collision physics" loading="lazy" width="640" height="400" style="object-position: center top;">
+              </div>
+            </div>
+            <div class="work-bento-meta"><span class="work-bento-index">07 // INTERACTIVE SIMULATION</span></div>
+            <h2 class="work-bento-title">Neon Breakout &mdash; Arcade Physics Engine</h2>
+            <p class="work-bento-desc">HTML5 Canvas arcade engine built with delta-clamped frame ticks, pooled brick-shatter particle emitters, AABB reflection geometry, and procedural sound synthesis.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML5 Canvas</span>
+              <span class="tech-tag">AABB Physics</span>
+              <span class="tech-tag">Web Audio</span>
+            </div>
+            <div class="work-bento-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-arch-id="breakout">Inspect Architecture</button>
+              <a href="https://github.com/adeelabbasi111/Break-out-Game" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Repo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="work-bento-card work-card reveal" data-category="web">
+            <div class="studio-frame curtain-media" data-cursor="INSPECT" data-arch-id="mosquitobusters">
+              <div class="studio-frame-bar">
+                <div class="studio-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="studio-frame-label">COMMERCIAL FUNNEL</span>
+              </div>
+              <div class="studio-frame-viewport">
+                <img src="assets/images/studio-v5/mosquitobusters-ui.jpg" alt="mosquitobusters.pk commercial pest control dispatch and pricing platform UI" loading="lazy" width="640" height="400">
+              </div>
+            </div>
+            <div class="work-bento-meta"><span class="work-bento-index">08 // CONVERSION WEB PLATFORM</span></div>
+            <h2 class="work-bento-title">mosquitobusters.pk &mdash; Commercial Platform</h2>
+            <p class="work-bento-desc">Regional service web platform structured for instant mobile load speed, clear service tier comparison, and low-friction direct dispatch inquiry conversion.</p>
+            <div class="tech-tags">
+              <span class="tech-tag">Semantic HTML5</span>
+              <span class="tech-tag">Conversion CRO</span>
+              <span class="tech-tag">Mobile Fast</span>
+            </div>
+            <div class="work-bento-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-arch-id="mosquitobusters">Inspect Architecture</button>
+              <a href="https://github.com/adeelabbasi111/mosquitobusters.pk" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Repo <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOTTOM CTA -->
+    <section class="work-cta-band">
+      <div class="container reveal">
+        <span class="section-label">Start Your System</span>
+        <h2 class="t-display">Have an engineering challenge to <em class="gold">solve?</em></h2>
+        <p class="t-body-lg">Tell us about your technical constraints or launch timeline and receive a concrete architecture proposal within 24 hours.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg" data-magnetic>
+          Start the Conversation <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Monumental Studio Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">ZERB</a>
+          <p class="footer-brand-text">Independent Software Engineering Atelier &amp; Digital Product Studio building permanent, inspectable infrastructure with complete IP ownership.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Selected Work</a></li>
+            <li><a href="services.html">Services Directory</a></li>
+            <li><a href="about.html">About Studio</a></li>
+            <li><a href="contact.html">Start a Project</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Capabilities</h4>
+          <ul class="footer-links-list">
+            <li><a href="services/web-development.html">Web Development</a></li>
+            <li><a href="services/app-development.html">App Development</a></li>
+            <li><a href="services/game-development.html">Game Development</a></li>
+            <li><a href="services/ui-ux-design.html">UI/UX Architecture</a></li>
+            <li><a href="services/graphic-design.html">Graphic Design</a></li>
+            <li><a href="services/video-editing.html">Video Production</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Connect</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub (21+ Repos)</a></li>
+            <li><a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+            <li><a href="mailto:adeelabbasipersonal@gmail.com">adeelabbasipersonal@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
+    <div class="footer-massive-text" aria-hidden="true">ZERB</div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ZERB Studio &mdash; Adeel Abbasi. All rights reserved.</span>
+      <span>Engineered from First Principles &bull; UTC+5</span>
+    </div>
+  </footer>
 
-    <!-- PAGE CONTENT -->
-    <main>
-        <section class="work-hero section">
-            <div class="container">
-                <div class="work-hero-content reveal">
-                    <h1 class="t-display">Work that speaks for itself.</h1>
-                    <p class="t-body-lg">A curated selection of our finest digital products, immersive experiences, and brand identities.</p>
-                </div>
-            </div>
-        </section>
+  <!-- Native Architecture Inspector Dialog -->
+  <dialog id="arch-modal" class="arch-dialog" closedby="any" aria-labelledby="modal-arch-title" data-lenis-prevent>
+    <div id="arch-modal-body"></div>
+  </dialog>
 
-        <section class="work-gallery section" style="padding-top: 0;">
-            <div class="container">
-                <div class="work-filters reveal">
-                    <button class="filter-btn active t-label" data-filter="all">All Systems (8)</button>
-                    <button class="filter-btn t-label" data-filter="web">Web &amp; DSP</button>
-                    <button class="filter-btn t-label" data-filter="mobile">Automation &amp; Desktop</button>
-                    <button class="filter-btn t-label" data-filter="game">Games &amp; Interactive</button>
-                    <button class="filter-btn t-label" data-filter="design">Systems &amp; C++</button>
-                </div>
-
-                <div class="project-stack-container" id="projects-container">
-                    
-                    <!-- Project 1: BeatGrid -->
-                    <article class="project-stack-card work-card reveal" data-category="web">
-                        <div class="project-stack-media">
-                            <img src="assets/images/projects/beatgrid-active.png" alt="BeatGrid Web Audio Sampler" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">01</span>
-                            <h2 class="project-stack-title">BeatGrid &mdash; 16-Pad Sampler &amp; Looper</h2>
-                            <p class="project-stack-desc">
-                                Sample-accurate 16-pad drum machine and polyphonic step sequencer built for the modern browser. Employs Chris Wilson's dual-timer lookahead scheduler, Roger Linn swing algorithms, and procedural drum synthesis via OfflineAudioContext with zero audio-visual latency.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">Web Audio API</span>
-                                <span class="project-stack-tag">Lookahead Scheduler</span>
-                                <span class="project-stack-tag">OfflineAudioContext</span>
-                                <span class="project-stack-tag">WCAG 2.1 AA</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/Beat-Grid" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 2: AI News Research Engine -->
-                    <article class="project-stack-card work-card reveal" data-category="web">
-                        <div class="project-stack-media">
-                            <img src="assets/images/projects/ai-news-scraper.jpg" alt="AI News Research and Content Generator" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">02</span>
-                            <h2 class="project-stack-title">AI News Research &amp; Content Engine</h2>
-                            <p class="project-stack-desc">
-                                FastAPI platform orchestrating Google Search API and Gemini 2.5 Flash for autonomous market intelligence. Employs local Trafilatura HTML sanitization to strip boilerplate before LLM ingest, reducing token expenditure by 65%. Automated transactional credit ledger with auto-refunding.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">FastAPI</span>
-                                <span class="project-stack-tag">Gemini 2.5 Flash</span>
-                                <span class="project-stack-tag">Trafilatura</span>
-                                <span class="project-stack-tag">Token Optimization</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/News-Scraper" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 3: XLoveBeats -->
-                    <article class="project-stack-card work-card reveal" data-category="web">
-                        <div class="project-stack-media">
-                            <img src="assets/images/projects/xlovebeatz-hero.jpg" alt="XLoveBeats Storefront and DRM Platform" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">03</span>
-                            <h2 class="project-stack-title">XLoveBeats &mdash; Audio Storefront &amp; DRM</h2>
-                            <p class="project-stack-desc">
-                                Production audio marketplace and dynamic digital rights management licensing platform. Implements ReportLab automated PDF license generation, encrypted asset tokens, Razorpay gateway integration, and persistent waveform preview audio streaming.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">Flask</span>
-                                <span class="project-stack-tag">SQLAlchemy</span>
-                                <span class="project-stack-tag">Razorpay</span>
-                                <span class="project-stack-tag">ReportLab PDF DRM</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/XloveBeatz" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 4: WhatsApp Automater -->
-                    <article class="project-stack-card work-card reveal" data-category="mobile">
-                        <div class="project-stack-media">
-                            <img src="assets/images/projects/whatsapp.gif" alt="WhatsApp Automater Campaign Engine in action" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">04</span>
-                            <h2 class="project-stack-title">WhatsApp Automater Campaign System</h2>
-                            <p class="project-stack-desc">
-                                Windows desktop tool managing bulk WhatsApp Web outreach with human-like kinematics. Simulates cubic Bézier mouse movement, micro-tremor jitter, variable Gaussian typing speeds, and atomic SQLite state logging with instant crash recovery.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">Python</span>
-                                <span class="project-stack-tag">PyAutoGUI</span>
-                                <span class="project-stack-tag">pywin32</span>
-                                <span class="project-stack-tag">Bezier Kinematics</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/Whatsapp-Automater" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 5: CUST Portal 2.0 -->
-                    <article class="project-stack-card work-card reveal" data-category="web">
-                        <div class="project-stack-media">
-                            <img src="assets/images/projects/portal.gif" alt="CUST Portal 2.0 Academic Performance Visualizer" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">05</span>
-                            <h2 class="project-stack-title">CUST Portal 2.0 &mdash; Academic Visualizer</h2>
-                            <p class="project-stack-desc">
-                                Automated academic grade extraction tool for CUST University. Employs Selenium 4 Microsoft Edge automation to navigate ASP.NET portals, extract semester records, and present interactive GPA trajectory charts via an embedded Flask web interface compiled with PyInstaller.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">Selenium 4 Edge</span>
-                                <span class="project-stack-tag">Flask GUI</span>
-                                <span class="project-stack-tag">PyInstaller EXE</span>
-                                <span class="project-stack-tag">Data Visualizer</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/CUST-PORTAL-2.0" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 6: Chit-Chat CLI -->
-                    <article class="project-stack-card work-card reveal" data-category="design">
-                        <div class="project-stack-media">
-                            <img src="assets/images/projects/chitchat-cli.jpg" alt="Chit Chat CLI C++ Messenger" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">06</span>
-                            <h2 class="project-stack-title">Chit-Chat CLI &mdash; Encrypted Messenger</h2>
-                            <p class="project-stack-desc">
-                                Terminal-based messaging engine engineered in pure C++11. Direct integration with the native Windows Console API for colored buffers, responsive keyboard event polling, multi-threaded communication, and custom cryptographic cipher encryption with zero third-party dependencies.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">C++11</span>
-                                <span class="project-stack-tag">Windows API</span>
-                                <span class="project-stack-tag">Custom Cipher</span>
-                                <span class="project-stack-tag">Zero Dependencies</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/Chit-Chat-CLI" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 7: Neon Breakout -->
-                    <article class="project-stack-card work-card reveal" data-category="game">
-                        <div class="project-stack-media">
-                            <img src="assets/images/projects/breakout.gif" alt="Neon Breakout Arcade Physics Game" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">07</span>
-                            <h2 class="project-stack-title">Neon Breakout &mdash; Arcade Physics Engine</h2>
-                            <p class="project-stack-desc">
-                                Compact, fast-paced neon arcade Breakout clone built in Python with Pygame. Features continuous 2D ball-paddle reflection physics, glowing particle explosions, procedural sound synthesis, persistent high-score serialization, and 60fps game loops.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">Python</span>
-                                <span class="project-stack-tag">Pygame</span>
-                                <span class="project-stack-tag">2D Physics</span>
-                                <span class="project-stack-tag">Particle Systems</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/Break-out-Game" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 8: mosquitobusters.pk -->
-                    <article class="project-stack-card work-card reveal" data-category="web">
-                        <div class="project-stack-media">
-                            <img src="assets/images/project-branding.jpg" alt="mosquitobusters.pk Commercial Web Platform" loading="lazy">
-                        </div>
-                        <div class="project-stack-content">
-                            <span class="project-stack-index">08</span>
-                            <h2 class="project-stack-title">mosquitobusters.pk &mdash; Commercial Platform</h2>
-                            <p class="project-stack-desc">
-                                High-performance commercial platform engineered for pest control operations. Implements interactive service pricing calculators, direct WhatsApp lead dispatch, and responsive layouts engineered for sub-second load times on 3G/4G networks.
-                            </p>
-                            <div class="project-stack-tags">
-                                <span class="project-stack-tag">Commercial Web</span>
-                                <span class="project-stack-tag">Lead Conversion</span>
-                                <span class="project-stack-tag">Performance SEO</span>
-                                <span class="project-stack-tag">WhatsApp API</span>
-                            </div>
-                            <div class="project-stack-links">
-                                <a href="https://github.com/adeelabbasi111/mosquitobusters.pk" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Source Code &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-section section">
-            <div class="container">
-                <div class="cta-content reveal">
-                    <h2 class="t-h1">Have a project in mind?</h2>
-                    <p class="t-body-lg">Let's build something exceptional together.</p>
-                    <a href="contact.html" class="btn btn-primary btn-lg mt-4">Start the conversation <span class="arrow">→</span></a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER (same as index.html) -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <a href="index.html" class="brand-logo footer-logo" style="font-size: 1.5rem;">ZERB</a>
-                    <p class="footer-brand-text">A software house that designs, engineers, and ships digital products. From concept to launch and beyond.</p>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Navigate</h3>
-                    <div class="footer-links-list">
-                        <a href="work.html">Work</a>
-                        <a href="services.html">Services</a>
-                        <a href="about.html">About</a>
-                        <a href="contact.html">Contact</a>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Connect</h3>
-                    <div class="footer-links-list">
-                        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2024 &ndash; 2026 ZERB. All rights reserved.</p>
-                <p>Designed & built by ZERB.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- GSAP & Lenis -->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
-    <!-- Core & Animations -->
-    <script src="js/core.js?v=2.1"></script>
-    <script src="js/portfolio-interactive.js?v=2.1"></script>
-    <script src="js/animations.js?v=2.1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="js/core.js?v=5.0" defer></script>
+  <script src="js/animations.js?v=5.0" defer></script>
+  <script src="js/portfolio-interactive.js?v=5.0" defer></script>
 </body>
 </html>
-

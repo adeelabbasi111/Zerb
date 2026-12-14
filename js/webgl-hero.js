@@ -1,186 +1,202 @@
-(function() {
-    'use strict';
-    
-    // Only initialize if we have the hero section
-    const heroSection = document.querySelector('.hero.section');
-    if (!heroSection) return;
-    
-    // Check for reduced motion
+/* ============================================================================
+   ZERB 3D WEBGL ARCHITECTURAL SCULPTURE ENGINE (v5.0)
+   Interactive Geodesic Gold Gyroscope + Volumetric Dust Field
+   IntersectionObserver + Visibility Lifecycle Guard & Reduced Motion Support
+   ============================================================================ */
+
+(function () {
+  'use strict';
+
+  function initWebGLSculpture() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-    
-    // Create canvas container
-    const container = document.createElement('div');
-    container.className = 'webgl-hero-container';
-    container.style.position = 'absolute';
-    container.style.top = '0';
-    container.style.left = '0';
-    container.style.width = '100%';
-    container.style.height = '100%';
-    container.style.zIndex = '0';
-    container.style.overflow = 'hidden';
-    container.style.pointerEvents = 'none'; // let clicks pass through to text
-    
-    // Ensure hero has relative positioning
-    heroSection.style.position = 'relative';
-    
-    // Insert behind content but inside hero
-    heroSection.insertBefore(container, heroSection.firstChild);
-    
-    // Three.js setup
-    const scene = new THREE.Scene();
-    
-    // Camera
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 30;
-    
-    // Renderer
-    const existingCanvas = document.getElementById('hero-webgl-canvas');
-    const heroMedia = document.querySelector('.hero-media');
-    if (heroMedia) {
-        heroMedia.style.opacity = '1';
-        heroMedia.style.visibility = 'visible';
+    const isMobile = window.innerWidth < 768;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+    } catch (_) {
+      return;
     }
 
-    const renderer = new THREE.WebGLRenderer({
-        canvas: existingCanvas || undefined,
-        alpha: true,
-        antialias: true
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
+    camera.position.set(0, 0, isMobile ? 10.5 : 8.6);
+
+    const resize = () => {
+      const w = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
+      const h = canvas.parentElement ? canvas.parentElement.clientHeight : window.innerHeight;
+      camera.aspect = w / Math.max(1, h);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    // Sculptural Anchor Group positioned gracefully on the right editorial axis
+    const sculpture = new THREE.Group();
+    sculpture.position.set(isMobile ? 0 : 2.35, isMobile ? -0.4 : 0.15, 0);
+    scene.add(sculpture);
+
+    // 1. Inner Faceted Geodesic Wireframe (Champagne Gold)
+    const coreGeo = new THREE.IcosahedronGeometry(1.75, 1);
+    const coreWire = new THREE.WireframeGeometry(coreGeo);
+    const coreMat = new THREE.LineBasicMaterial({
+      color: 0xdfba8f,
+      transparent: true,
+      opacity: 0.28
     });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    if (!existingCanvas) {
-        container.appendChild(renderer.domElement);
-    }
-    
-    // Particles
-    const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCount = window.innerWidth < 768 ? 1600 : 4200;
-    
-    const posArray = new Float32Array(particlesCount * 3);
-    const colorsArray = new Float32Array(particlesCount * 3);
-    
-    // Dynamic Particle Theme Recoloring
-    function updateHeroParticlesTheme(accentHex, primaryTextHex, accentHoverHex) {
-        if (!particlesGeometry) return;
-        const colorPrimary = new THREE.Color(accentHex || '#C89D6C');
-        const colorSecondary = new THREE.Color(primaryTextHex || '#FAF5EE');
-        const colorTertiary = new THREE.Color(accentHoverHex || accentHex || '#DFBA8F');
-        
-        for (let i = 0; i < particlesCount * 3; i += 3) {
-            let mixedColor;
-            const rand = Math.random();
-            if (rand < 0.70) {
-                mixedColor = colorPrimary.clone().lerp(colorTertiary, Math.random());
-            } else {
-                mixedColor = colorPrimary.clone().lerp(colorSecondary, Math.random() * 0.8);
-            }
-            colorsArray[i] = mixedColor.r;
-            colorsArray[i+1] = mixedColor.g;
-            colorsArray[i+2] = mixedColor.b;
-        }
-        if (particlesGeometry.attributes && particlesGeometry.attributes.color) {
-            particlesGeometry.attributes.color.needsUpdate = true;
-        }
-    }
-    window.updateHeroParticlesTheme = updateHeroParticlesTheme;
-    
-    for(let i = 0; i < particlesCount * 3; i+=3) {
-        // Spread particles over a large area
-        posArray[i] = (Math.random() - 0.5) * 100;
-        posArray[i+1] = (Math.random() - 0.5) * 100;
-        posArray[i+2] = (Math.random() - 0.5) * 50;
-    }
-    
-    // Initial color population using current CSS variables
-    const initAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#C89D6C';
-    const initText = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim() || '#FAF5EE';
-    const initAccentHover = getComputedStyle(document.documentElement).getPropertyValue('--accent-hover').trim() || '#DFBA8F';
-    updateHeroParticlesTheme(initAccent, initText, initAccentHover);
-    
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
-    
-    // Custom Shader Material for glowing particles
-    const particlesMaterial = new THREE.PointsMaterial({
-        size: 0.18,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.85,
-        blending: THREE.AdditiveBlending
+    const coreMesh = new THREE.LineSegments(coreWire, coreMat);
+    sculpture.add(coreMesh);
+
+    // 2. Outer Architectural Orbital Rings (Brushed Champagne & Warm Bronze)
+    const ring1Geo = new THREE.TorusGeometry(2.55, 0.012, 12, 128);
+    const ring1Mat = new THREE.MeshBasicMaterial({
+      color: 0xc89d6c,
+      transparent: true,
+      opacity: 0.42
     });
-    
-    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-    scene.add(particlesMesh);
-    
-    // Mouse Interaction
-    let mouseX = 0;
-    let mouseY = 0;
+    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+    ring1.rotation.set(Math.PI * 0.36, Math.PI * 0.12, 0);
+    sculpture.add(ring1);
+
+    const ring2Geo = new THREE.TorusGeometry(3.15, 0.008, 12, 128);
+    const ring2Mat = new THREE.MeshBasicMaterial({
+      color: 0xfbe6c9,
+      transparent: true,
+      opacity: 0.22
+    });
+    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+    ring2.rotation.set(-Math.PI * 0.28, Math.PI * 0.44, 0.3);
+    sculpture.add(ring2);
+
+    // 3. Precision Volumetric Dust & Nodal Constellation
+    const count = isMobile ? 160 : 420;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const palette = [
+      new THREE.Color(0xfbe6c9),
+      new THREE.Color(0xdfba8f),
+      new THREE.Color(0xc89d6c),
+      new THREE.Color(0x7c5b37)
+    ];
+
+    for (let i = 0; i < count; i++) {
+      const radius = 2.4 + Math.random() * 8.5;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos((Math.random() * 2) - 1);
+      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = (radius * Math.cos(phi)) * 0.65;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 6.0;
+
+      const c = palette[i % palette.length];
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    dustGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const dustMat = new THREE.PointsMaterial({
+      size: isMobile ? 0.032 : 0.038,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.68,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const dustField = new THREE.Points(dustGeo, dustMat);
+    scene.add(dustField);
+
+    // Interactive Pointer & Scroll State
     let targetX = 0;
     let targetY = 0;
-    
-    const windowHalfX = window.innerWidth / 2;
-    const windowHalfY = window.innerHeight / 2;
-    
-    
-    // Gyroscope Parallax for Mobile
-    if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') {
-        // iOS 13+ requires permission
-        document.body.addEventListener('click', function requestGyro() {
-            DeviceOrientationEvent.requestPermission().then(state => {
-                if(state === 'granted') {
-                    window.addEventListener('deviceorientation', handleOrientation);
-                }
-            }).catch(console.error);
-            document.body.removeEventListener('click', requestGyro);
-        }, {once:true});
-    } else {
-        window.addEventListener('deviceorientation', handleOrientation);
-    }
-    
-    function handleOrientation(event) {
-        if (!event.gamma || !event.beta) return;
-        // gamma is left-to-right tilt in degrees, where right is positive
-        // beta is front-to-back tilt in degrees, where front is positive
-        mouseX = event.gamma * 10;
-        mouseY = (event.beta - 45) * 10; // offset beta so holding at 45deg is neutral
+    let currentX = 0;
+    let currentY = 0;
+    let isHeroVisible = true;
+    let isPageVisible = !document.hidden;
+    let rafId = null;
+
+    if (!prefersReduced) {
+      window.addEventListener('pointermove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
     }
 
-    document.addEventListener('mousemove', (event) => {
-        mouseX = (event.clientX - windowHalfX);
-        mouseY = (event.clientY - windowHalfY);
-    });
-    
-    // Handle Window Resize
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-    
-    // Animation Loop
     const clock = new THREE.Clock();
-    
-    const tick = () => {
-        const elapsedTime = clock.getElapsedTime();
-        
-        // Rotate entire particle system slowly
-        particlesMesh.rotation.y = elapsedTime * 0.05;
-        particlesMesh.rotation.x = elapsedTime * 0.02;
-        
-        // Easing mouse movement
-        targetX = mouseX * 0.001;
-        targetY = mouseY * 0.001;
-        
-        particlesMesh.rotation.y += 0.05 * (targetX - particlesMesh.rotation.y);
-        particlesMesh.rotation.x += 0.05 * (targetY - particlesMesh.rotation.x);
-        
-        // Render
-        renderer.render(scene, camera);
-        
-        // Call tick again on the next frame
-        window.requestAnimationFrame(tick);
-    };
-    
-    tick();
+
+    function renderFrame() {
+      if (!isHeroVisible || !isPageVisible) {
+        rafId = null;
+        return;
+      }
+
+      const elapsed = clock.getElapsedTime();
+      const scrollRatio = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+
+      currentX += (targetX - currentX) * 0.045;
+      currentY += (targetY - currentY) * 0.045;
+
+      coreMesh.rotation.y = elapsed * 0.14 + currentX * 0.35;
+      coreMesh.rotation.x = elapsed * 0.08 + currentY * 0.25;
+
+      ring1.rotation.z = elapsed * 0.11;
+      ring1.rotation.x = Math.PI * 0.36 + currentY * 0.22;
+
+      ring2.rotation.z = -elapsed * 0.075;
+      ring2.rotation.y = Math.PI * 0.44 + currentX * 0.28;
+
+      sculpture.position.y = (isMobile ? -0.4 : 0.15) + scrollRatio * 1.15;
+      dustField.rotation.y = elapsed * 0.025 + currentX * 0.08;
+      dustField.rotation.x = currentY * 0.05;
+
+      renderer.render(scene, camera);
+      if (!prefersReduced) {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    }
+
+    function startLoop() {
+      if (!rafId && isHeroVisible && isPageVisible) {
+        if (prefersReduced) {
+          renderer.render(scene, camera);
+        } else {
+          rafId = requestAnimationFrame(renderFrame);
+        }
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const heroEl = canvas.closest('section') || canvas;
+      const io = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        if (isHeroVisible) startLoop();
+      }, { threshold: 0.02 });
+      io.observe(heroEl);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) startLoop();
+    });
+
+    startLoop();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWebGLSculpture);
+  } else {
+    initWebGLSculpture();
+  }
 })();

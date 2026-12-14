@@ -1,169 +1,178 @@
-/**
- * ZERB - Service Detail Interactive Tabs Controller
- * WAI-ARIA compliant tabbed interface adhering to Modern Web Guidance:
- * - role="tablist", role="tab", role="tabpanel"
- * - Roving tabindex (active tab has tabindex="0", inactive tabs have tabindex="-1")
- * - Keyboard navigation (ArrowLeft/ArrowRight/Home/End/Enter/Space)
- * - aria-selected sync and hidden attribute panel switching
- * - Lenis & GSAP ScrollTrigger synchronization on tab change
- */
+/* ============================================================================
+   ZERB SERVICE DETAIL TABS CONTROLLER (v4.0)
+   WAI-ARIA Tablist, Roving Tabindex, hidden="until-found" & beforematch Sync
+   ============================================================================ */
 
 (function () {
   'use strict';
 
-  function initServiceTabs() {
-    const tablists = document.querySelectorAll('.service-tabs-nav[role="tablist"], [role="tablist"]');
-    if (!tablists.length) return;
+  function initServiceDetailTabs() {
+    const tabLists = document.querySelectorAll('.service-tabs-nav');
+    if (!tabLists.length) return;
 
-    tablists.forEach((tablist) => {
-      const tabs = Array.from(tablist.querySelectorAll('[role="tab"], .service-tab-btn'));
-      if (!tabs.length) return;
+    tabLists.forEach((tabList) => {
+      const tabs = Array.from(tabList.querySelectorAll('[role="tab"], .service-tab-btn'));
+      const section = tabList.closest('section') || document;
+      const panels = Array.from(section.querySelectorAll('[role="tabpanel"], .service-tab-panel'));
+      if (!tabs.length || !panels.length) return;
 
-      // Collect associated panels
-      const panels = tabs.map((tab) => {
-        const panelId = tab.getAttribute('aria-controls') || tab.getAttribute('data-target');
-        return panelId ? document.getElementById(panelId) : null;
-      }).filter(Boolean);
+      const activate = (targetTab, shouldFocus = false) => {
+        const panelId = targetTab.getAttribute('aria-controls') || targetTab.getAttribute('data-target');
+        tabs.forEach((t) => {
+          const isMatch = t === targetTab;
+          t.classList.toggle('active', isMatch);
+          t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          t.setAttribute('tabindex', isMatch ? '0' : '-1');
+        });
 
-      const prevBtn = document.getElementById('prev-section-btn');
-      const nextBtn = document.getElementById('next-section-btn');
-
-      function updateNavButtons(currentIndex) {
-        if (prevBtn) {
-          prevBtn.disabled = currentIndex <= 0;
-        }
-        if (nextBtn) {
-          nextBtn.disabled = currentIndex >= tabs.length - 1;
-        }
-      }
-
-      function activateTab(tabToActivate, shouldFocus = false) {
-        const targetIndex = tabs.indexOf(tabToActivate);
-        if (targetIndex === -1) return;
-
-        tabs.forEach((tab, index) => {
-          const isSelected = index === targetIndex;
-          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-          tab.classList.toggle('active', isSelected);
-
-          const panel = panels[index];
-          if (panel) {
-            if (isSelected) {
-              panel.removeAttribute('hidden');
-              panel.classList.add('active');
-            } else {
-              panel.setAttribute('hidden', '');
-              panel.classList.remove('active');
-            }
+        panels.forEach((panel) => {
+          const isMatch = panel.id === panelId;
+          panel.classList.toggle('active', isMatch);
+          if (isMatch) {
+            panel.removeAttribute('hidden');
+            panel.setAttribute('tabindex', '0');
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
           }
         });
 
-        // Ensure selected tab is visible in scrollable tablist
-        if (typeof tabToActivate.scrollIntoView === 'function') {
-          tabToActivate.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        }
+        if (shouldFocus) targetTab.focus();
 
-        if (shouldFocus) {
-          tabToActivate.focus();
-        }
-
-        updateNavButtons(targetIndex);
-
-        // Refresh GSAP ScrollTrigger & smooth scrolling geometry
         if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
           window.ScrollTrigger.refresh();
         }
+      };
 
-        // Dispatch custom event for extensible listeners
-        tablist.dispatchEvent(new CustomEvent('serviceTabChange', {
-          bubbles: true,
-          detail: {
-            index: targetIndex,
-            tab: tabToActivate,
-            panel: panels[targetIndex]
-          }
-        }));
-      }
-
-      // Event listeners for tabs
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', (e) => {
-          e.preventDefault();
-          activateTab(tab, false);
-        });
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activate(tab, false));
 
         tab.addEventListener('keydown', (e) => {
-          let targetTab = null;
+          let nextIdx = -1;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
 
-          switch (e.key) {
-            case 'ArrowRight':
-            case 'ArrowDown':
-              e.preventDefault();
-              targetTab = tabs[(index + 1) % tabs.length];
-              break;
-            case 'ArrowLeft':
-            case 'ArrowUp':
-              e.preventDefault();
-              targetTab = tabs[(index - 1 + tabs.length) % tabs.length];
-              break;
-            case 'Home':
-              e.preventDefault();
-              targetTab = tabs[0];
-              break;
-            case 'End':
-              e.preventDefault();
-              targetTab = tabs[tabs.length - 1];
-              break;
-            case 'Enter':
-            case ' ':
-              e.preventDefault();
-              activateTab(tab, true);
-              return;
-            default:
-              return;
-          }
-
-          if (targetTab) {
-            activateTab(targetTab, true);
+          if (nextIdx !== -1) {
+            e.preventDefault();
+            activate(tabs[nextIdx], true);
           }
         });
       });
 
-      // Next / Previous buttons support
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          const currentIndex = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
-          if (currentIndex > 0) {
-            activateTab(tabs[currentIndex - 1], true);
-            const grid = document.getElementById('portfolio-grid') || document.getElementById('capabilities');
-            if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      }
+      // Automatically reveal tab content matched via Chrome/Edge Find-in-Page
+      section.addEventListener('beforematch', (e) => {
+        const matchedPanel = e.target.closest('.service-tab-panel');
+        if (matchedPanel && matchedPanel.id) {
+          const matchingTab = tabs.find(
+            (t) => t.getAttribute('aria-controls') === matchedPanel.id || t.getAttribute('data-target') === matchedPanel.id
+          );
+          if (matchingTab) activate(matchingTab, false);
+        }
+      });
 
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          const currentIndex = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
-          if (currentIndex >= 0 && currentIndex < tabs.length - 1) {
-            activateTab(tabs[currentIndex + 1], true);
-            const grid = document.getElementById('portfolio-grid') || document.getElementById('capabilities');
-            if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      }
-
-      // Determine initial active tab
-      const initiallySelected = tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
-      if (initiallySelected) {
-        activateTab(initiallySelected, false);
-      }
+      // Ensure initial inactive panels receive until-found cleanly
+      panels.forEach((panel) => {
+        if (!panel.classList.contains('active') && !panel.hasAttribute('hidden')) {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      });
     });
   }
 
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const mins = Math.floor(sec / 60);
+    const rem = Math.floor(sec % 60);
+    return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function initZerbVideoPlayers() {
+    const players = document.querySelectorAll('.zerb-video-player');
+    if (!players.length) return;
+
+    const PLAY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+    const PAUSE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+    const MUTE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+    const VOL_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+
+    players.forEach((wrap) => {
+      const video = wrap.querySelector('video');
+      const centerBtn = wrap.querySelector('.zerb-video-center-btn');
+      const toggleBtn = wrap.querySelector('[data-video-toggle]');
+      const muteBtn = wrap.querySelector('[data-video-mute]');
+      const track = wrap.querySelector('.zerb-video-track');
+      const fill = wrap.querySelector('.zerb-video-fill');
+      const timeLabel = wrap.querySelector('.zerb-video-time');
+      if (!video) return;
+
+      const syncUI = () => {
+        const playing = !video.paused && !video.ended;
+        wrap.classList.toggle('is-playing', playing);
+        if (centerBtn) centerBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+        if (toggleBtn) {
+          toggleBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+          toggleBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        }
+        if (muteBtn) {
+          muteBtn.innerHTML = video.muted ? MUTE_SVG : VOL_SVG;
+          muteBtn.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+        }
+        if (fill && video.duration) {
+          fill.style.width = `${Math.min(100, (video.currentTime / video.duration) * 100)}%`;
+        }
+        if (timeLabel) {
+          const total = video.duration || parseFloat(wrap.dataset.duration || '10');
+          timeLabel.textContent = `${formatTime(video.currentTime)} / ${formatTime(total)}`;
+        }
+      };
+
+      const togglePlay = () => {
+        if (video.paused || video.ended) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      };
+
+      if (centerBtn) centerBtn.addEventListener('click', togglePlay);
+      if (toggleBtn) toggleBtn.addEventListener('click', togglePlay);
+      video.addEventListener('click', togglePlay);
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', () => {
+          video.muted = !video.muted;
+          syncUI();
+        });
+      }
+
+      if (track) {
+        track.addEventListener('click', (e) => {
+          if (!video.duration) return;
+          const rect = track.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          video.currentTime = ratio * video.duration;
+          syncUI();
+        });
+      }
+
+      ['play', 'pause', 'timeupdate', 'loadedmetadata', 'volumechange'].forEach((evt) => {
+        video.addEventListener(evt, syncUI);
+      });
+
+      syncUI();
+    });
+  }
+
+  function initAll() {
+    initServiceDetailTabs();
+    initZerbVideoPlayers();
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initServiceTabs);
+    document.addEventListener('DOMContentLoaded', initAll);
   } else {
-    initServiceTabs();
+    initAll();
   }
 })();

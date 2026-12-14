@@ -1,348 +1,377 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZERB — Contact</title>
-    <meta name="description" content="Every product starts as a conversation. Tell us what you're imagining.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
-    <link rel="stylesheet" href="css/design-system.css?v=3.0">
-    <link rel="stylesheet" href="css/components.css?v=3.0">
-    <link rel="stylesheet" href="css/layout.css?v=3.0">
-    <link rel="stylesheet" href="css/pages/contact.css?v=3.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commission a Project &amp; Engagement Models — ZERB</title>
+  <meta name="description" content="Commission a web platform, mobile application, AI workflow, or design architecture with ZERB. Transparent milestone sprints, NDAs within 24 hours, and 100% IP transfer.">
+  <meta name="theme-color" content="#0A0806">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0806' stroke='%23C89D6C' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='32' fill='%23DFBA8F'%3EZ%3C/text%3E%3C/svg%3E">
 
-    <meta name="theme-color" content="#0C0A09">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta property="og:title" content="ZERB — Premium Software House">
-    <meta property="og:description" content="We engineer digital products that move industries.">
-    <meta property="og:image" content="/og-image.jpg">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Lato:wght@300;400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Three.js for WebGL Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/design-system.css?v=5.0">
+  <link rel="stylesheet" href="css/layout.css?v=5.0">
+  <link rel="stylesheet" href="css/components.css?v=5.0">
+  <link rel="stylesheet" href="css/pages/contact.css?v=5.0">
 </head>
-<body data-barba="wrapper">
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-    <!-- Page Transition Overlay -->
-    <div class="page-transition-overlay">
-        <div class="page-transition-logo">ZERB</div>
+  <!-- Floating Architectural Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-brand-group">
+        <a href="index.html" class="brand-logo" aria-label="ZERB Home">ZERB</a>
+        <span class="badge-status" id="nav-status-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Accepting Q1 Projects
+        </span>
+      </div>
+
+      <nav class="nav-links-desktop" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="work.html" class="nav-link">Work</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer" class="nav-github-pill" aria-label="ZERB GitHub Repositories">
+          <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+          <span class="repo-count">21+</span>
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-contact-nav" aria-current="page" data-magnetic>
+          Start a project <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
     </div>
+  </header>
 
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <!-- NAVIGATION (same as index.html) -->
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-        <div class="container nav-inner">
-            <a href="index.html" class="brand-logo">ZERB</a>
-            <div class="nav-links-desktop">
-                <a href="work.html" class="nav-link">Work</a>
-                <a href="services.html" class="nav-link">Services</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="contact.html" class="btn btn-primary btn-contact-nav">Start a project <span class="arrow">→</span></a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-            </button>
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+    <ul class="mobile-menu-links">
+      <li><a href="index.html" class="mobile-menu-link"><span>Home</span><span>01</span></a></li>
+      <li><a href="work.html" class="mobile-menu-link"><span>Work</span><span>02</span></a></li>
+      <li><a href="services.html" class="mobile-menu-link"><span>Services</span><span>03</span></a></li>
+      <li><a href="about.html" class="mobile-menu-link"><span>About</span><span>04</span></a></li>
+      <li><a href="contact.html" class="mobile-menu-link" aria-current="page"><span>Start a Project</span><span>&rarr;</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <!-- 1. CONTACT HERO & ARCHITECTURAL BRIEF FORM -->
+    <section class="contact-hero">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Commission a Build</span>
+          <h1 class="t-hero">Let's build something <em class="gold">extraordinary.</em></h1>
+          <p class="t-body-lg">
+            Tell us about your scope, technical bottlenecks, and target timeline. Every inquiry is reviewed directly by our lead engineering team with a concrete proposal within 24 hours.
+          </p>
         </div>
-    </nav>
-    <div class="mobile-overlay" id="mobile-overlay"></div>
-    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile menu">
-        <ul class="mobile-menu-links">
-            <li><a href="work.html" class="mobile-menu-link">Work</a></li>
-            <li><a href="services.html" class="mobile-menu-link">Services</a></li>
-            <li><a href="about.html" class="mobile-menu-link">About</a></li>
-            <li><a href="contact.html" class="mobile-menu-link">Contact</a></li>
-        </ul>
+
+        <div class="contact-grid">
+          <div class="contact-form-panel reveal">
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="form-label">Full Name *</label>
+                  <input type="text" id="name" name="name" class="form-input" autocomplete="name" required placeholder="John Doe">
+                  <span class="field-error-msg">Please enter your full name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="email" class="form-label">Work Email *</label>
+                  <input type="email" id="email" name="email" class="form-input" autocomplete="email" required placeholder="john@company.com">
+                  <span class="field-error-msg">Please provide a valid email address.</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="company" class="form-label">Company / Organization</label>
+                  <input type="text" id="company" name="company" class="form-input" autocomplete="organization" placeholder="Your Company Ltd.">
+                </div>
+                <div class="form-group">
+                  <label for="engagement-model" class="form-label">Engagement Track</label>
+                  <select id="engagement-model" name="engagement-model" class="form-select">
+                    <option value="Fixed-Scope Sprint">Fixed-Scope Sprint</option>
+                    <option value="Dedicated Engineering Squad">Dedicated Engineering Squad</option>
+                    <option value="Architecture &amp; Performance Audit">Architecture &amp; Performance Audit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="project-type" class="form-label">Primary Discipline *</label>
+                  <select id="project-type" name="project-type" class="form-select" required>
+                    <option value="" disabled selected>Select discipline...</option>
+                    <option value="web">Web Development &amp; SaaS Platform</option>
+                    <option value="app">Mobile App / Windows Desktop System</option>
+                    <option value="game">Game / Interactive Physics Simulation</option>
+                    <option value="uiux">UI/UX Architecture &amp; Design System</option>
+                    <option value="graphic">Graphic Design &amp; Brand Identity</option>
+                    <option value="video">Video Editing &amp; Motion Reel</option>
+                  </select>
+                  <span class="field-error-msg">Please choose the discipline closest to your project.</span>
+                </div>
+                <div class="form-group">
+                  <label for="budget" class="form-label">Estimated Investment</label>
+                  <select id="budget" name="budget" class="form-select">
+                    <option value="$1,500 - $5,000">$1,500 &mdash; $5,000</option>
+                    <option value="$5,000 - $15,000">$5,000 &mdash; $15,000</option>
+                    <option value="$15,000 - $40,000">$15,000 &mdash; $40,000</option>
+                    <option value="$40,000+">$40,000+ (Enterprise / Retainer)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="description" class="form-label">Project Scope &amp; Objectives *</label>
+                <textarea id="description" name="description" class="form-textarea" required placeholder="Outline what you are building, desired features, third-party APIs, and launch schedule..."></textarea>
+                <span class="field-error-msg">Please include a brief summary of your requirements.</span>
+              </div>
+
+              <button type="submit" id="submit-btn" class="btn btn-primary btn-lg" style="width: 100%;" data-magnetic>
+                Prepare Architectural Brief <span class="arrow" aria-hidden="true">&rarr;</span>
+              </button>
+
+              <div id="contact-status-banner" class="contact-status-banner" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+
+          <aside class="contact-sidebar reveal" aria-label="Direct Communication Coordinates">
+            <div class="sidebar-hairline-block">
+              <span class="section-label">Direct Coordinates</span>
+
+              <div class="contact-info-row">
+                <span class="t-label">Email Address</span>
+                <a href="mailto:adeelabbasipersonal@gmail.com" class="contact-link">
+                  <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-hover)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>adeelabbasipersonal@gmail.com</span>
+                </a>
+              </div>
+
+              <div class="contact-info-row">
+                <span class="t-label">WhatsApp Technical Line</span>
+                <a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer" class="contact-link">
+                  <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-hover)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  <span>+92 321 5773211</span>
+                </a>
+              </div>
+
+              <div class="contact-info-row">
+                <span class="t-label">Profiles &amp; Verification</span>
+                <div class="social-links">
+                  <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+                  <a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+                  <a href="https://www.credly.com/badges/8c8cb7a7-d1cb-4e94-8255-a2f260451cf4" target="_blank" rel="noopener noreferrer" class="social-link">Adobe Credly</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-hairline-block">
+              <span class="section-label">Within 24 Hours (UTC+5)</span>
+              <div class="onboarding-steps">
+                <div class="onboarding-step">
+                  <span class="onboarding-step-num">01</span>
+                  <div><strong style="color: var(--text-primary);">Mutual NDA &amp; Brief Audit:</strong> Direct scope inspection by Principal Systems Leadership.</div>
+                </div>
+                <div class="onboarding-step">
+                  <span class="onboarding-step-num">02</span>
+                  <div><strong style="color: var(--text-primary);">Architecture Blueprint:</strong> Stack selection, latency targets, and clear integration boundaries.</div>
+                </div>
+                <div class="onboarding-step">
+                  <span class="onboarding-step-num">03</span>
+                  <div><strong style="color: var(--text-primary);">Fixed Milestone Quote:</strong> Transparent sprint schedule and weekly staging cadence before kickoff.</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ENGAGEMENT MODELS -->
+    <section class="section bg-surface" id="engagement-models">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-label">Flexible Technical Delivery</span>
+          <h2 class="t-h1">Engagement <em class="gold">Models</em></h2>
+          <p class="t-body-lg">Structured partnership tracks calibrated for flagship launches, dedicated product squads, or deep code audits.</p>
+        </div>
+
+        <div class="engagement-grid reveal-stagger">
+          <article class="engagement-card">
+            <div class="engagement-card-header">
+              <span class="engagement-badge">01 // FIXED-SCOPE SPRINT</span>
+            </div>
+            <h3 class="engagement-title">Fixed-Scope Architecture Build</h3>
+            <p class="engagement-desc">Ideal for product launches, bespoke SaaS MVPs, flagship storefronts, and targeted multi-platform modules with crisp delivery budgets.</p>
+            <ul class="engagement-features-list">
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Locked technical spec &amp; upfront sprint pricing</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Milestone escrow &amp; weekly staging links</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>100% repository &amp; full IP handover</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>30-day post-launch warranty &amp; telemetry check</span></li>
+            </ul>
+            <div class="engagement-meta">
+              <span class="engagement-timing">Delivery Window: 3 &mdash; 6 Weeks</span>
+              <button type="button" class="btn btn-outline btn-sm" data-select-model="Fixed-Scope Sprint">
+                Select Model <span class="arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="engagement-card featured">
+            <div class="engagement-card-header">
+              <span class="engagement-badge">02 // DEDICATED CAPACITY</span>
+              <span class="engagement-recommended-pill">Most Requested</span>
+            </div>
+            <h3 class="engagement-title">Dedicated Engineering Squad</h3>
+            <p class="engagement-desc">Direct integration into your core product workflow. Senior systems architecture and UI engineering inside your Slack, GitHub, and daily standups.</p>
+            <ul class="engagement-features-list">
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Dedicated principal engineering velocity</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Real-time Slack / Discord channel access</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Rapid iteration &amp; daily production PRs</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Flexible monthly capacity, zero lock-in</span></li>
+            </ul>
+            <div class="engagement-meta">
+              <span class="engagement-timing">Monthly Retainer // Flexible Scale</span>
+              <button type="button" class="btn btn-primary btn-sm" data-select-model="Dedicated Engineering Squad" data-magnetic>
+                Select Model <span class="arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="engagement-card">
+            <div class="engagement-card-header">
+              <span class="engagement-badge">03 // STRATEGIC ADVISORY</span>
+            </div>
+            <h3 class="engagement-title">Architecture &amp; Performance Audit</h3>
+            <p class="engagement-desc">Deep technical diagnostic covering slow APIs, Core Web Vitals bottlenecks, Web Audio DSP latency, UI accessibility gaps, and refactor roadmaps.</p>
+            <ul class="engagement-features-list">
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Full repository &amp; dependency security audit</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Memory, frame-rate &amp; LCP flamegraph triage</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Prioritized remediation &amp; scaling blueprint</span></li>
+              <li class="engagement-feature-item"><span class="check" aria-hidden="true">&#10003;</span><span>Direct leadership technical walkthrough</span></li>
+            </ul>
+            <div class="engagement-meta">
+              <span class="engagement-timing">Audit Duration: 1 &mdash; 2 Weeks</span>
+              <button type="button" class="btn btn-outline btn-sm" data-select-model="Architecture &amp; Performance Audit">
+                Select Model <span class="arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ENGINEERED GUARANTEES HAIRLINE LEDGER -->
+    <section class="section" id="guarantees">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-label">Engineered Accountability</span>
+          <h2 class="t-h1">The ZERB Production <em class="gold">Guarantee</em></h2>
+        </div>
+
+        <div class="guarantees-grid reveal-stagger">
+          <article class="guarantee-card">
+            <div class="guarantee-icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3 class="guarantee-title">Mutual NDA in 24 Hours</h3>
+            <p class="guarantee-desc">Proprietary algorithms, customer data, and stealth roadmaps remain strictly protected from initial discovery.</p>
+          </article>
+
+          <article class="guarantee-card">
+            <div class="guarantee-icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3 class="guarantee-title">100% IP Ownership</h3>
+            <p class="guarantee-desc">You retain full, unencumbered rights to every source repository, Figma token library, and deployment pipeline.</p>
+          </article>
+
+          <article class="guarantee-card">
+            <div class="guarantee-icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3 class="guarantee-title">WCAG &amp; Speed SLA</h3>
+            <p class="guarantee-desc">Sub-second render targets, zero console errors, and accessible keyboard navigation validated via real browser checks.</p>
+          </article>
+
+          <article class="guarantee-card">
+            <div class="guarantee-icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            </div>
+            <h3 class="guarantee-title">Milestone Escrow Billing</h3>
+            <p class="guarantee-desc">Funds remain secured in milestone escrow (Upwork Enterprise or Direct) and release only upon sprint sign-off.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Monumental Studio Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">ZERB</a>
+          <p class="footer-brand-text">Independent Software Engineering Atelier &amp; Digital Product Studio building permanent, inspectable infrastructure with complete IP ownership.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Selected Work</a></li>
+            <li><a href="services.html">Services Directory</a></li>
+            <li><a href="about.html">About Studio</a></li>
+            <li><a href="contact.html">Start a Project</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Capabilities</h4>
+          <ul class="footer-links-list">
+            <li><a href="services/web-development.html">Web Development</a></li>
+            <li><a href="services/app-development.html">App Development</a></li>
+            <li><a href="services/game-development.html">Game Development</a></li>
+            <li><a href="services/ui-ux-design.html">UI/UX Architecture</a></li>
+            <li><a href="services/graphic-design.html">Graphic Design</a></li>
+            <li><a href="services/video-editing.html">Video Production</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Connect</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub (21+ Repos)</a></li>
+            <li><a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+            <li><a href="mailto:adeelabbasipersonal@gmail.com">adeelabbasipersonal@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
+    <div class="footer-massive-text" aria-hidden="true">ZERB</div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ZERB Studio &mdash; Adeel Abbasi. All rights reserved.</span>
+      <span>Engineered from First Principles &bull; UTC+5</span>
+    </div>
+  </footer>
 
-    <!-- PAGE CONTENT -->
-    <main>
-        <section class="section contact-hero">
-            <div class="container">
-                <div class="section-header reveal">
-                    <h1 class="t-display">Let's build something.</h1>
-                    <p class="t-body-lg">Every product starts as a conversation. Tell us what you're imagining.</p>
-                </div>
-                
-                <div class="contact-grid">
-                    <div class="contact-form-wrapper reveal-stagger">
-                        <form id="contact-form" class="contact-form" novalidate>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="name" class="form-label t-label">Name *</label>
-                                    <input type="text" id="name" name="name" class="form-input" required placeholder="John Doe">
-                                </div>
-                                <div class="form-group">
-                                    <label for="email" class="form-label t-label">Email *</label>
-                                    <input type="email" id="email" name="email" class="form-input" required placeholder="john@company.com">
-                                </div>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="company" class="form-label t-label">Company</label>
-                                <input type="text" id="company" name="company" class="form-input" placeholder="Your Company Ltd.">
-                            </div>
-                            
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="project-type" class="form-label t-label">Project Type</label>
-                                    <select id="project-type" name="project-type" class="form-select">
-                                        <option value="" disabled selected>Select a type...</option>
-                                        <option value="web">Web Development</option>
-                                        <option value="app">App Development</option>
-                                        <option value="game">Game Development</option>
-                                        <option value="graphic">Graphic Design</option>
-                                        <option value="video">Video Editing</option>
-                                        <option value="uiux">UI/UX Design</option>
-                                        <option value="other">Other</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="budget" class="form-label t-label">Budget Range</label>
-                                    <select id="budget" name="budget" class="form-select">
-                                        <option value="" disabled selected>Select a budget...</option>
-                                        <option value="under5k">Under $5K</option>
-                                        <option value="5k15k">$5K – $15K</option>
-                                        <option value="15k50k">$15K – $50K</option>
-                                        <option value="50k+">$50K+</option>
-                                        <option value="unsure">Not sure yet</option>
-                                    </select>
-                                </div>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="description" class="form-label t-label">Project Description *</label>
-                                <textarea id="description" name="description" class="form-textarea" required placeholder="Tell us about your project, goals, and timeline..."></textarea>
-                            </div>
-                            
-                            <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
-                                <span class="btn-text">Send inquiry</span> <span class="arrow">→</span>
-                            </button>
-                        </form>
-                        
-                        <div id="success-message" class="success-message hidden">
-                            <h2 class="t-h2">Thank you.</h2>
-                            <p class="t-body">We've received your inquiry and will get back to you within 24-48 hours.</p>
-                            <button type="button" class="btn btn-outline" id="reset-btn">Send another inquiry</button>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-sidebar reveal-stagger">
-                        <div class="contact-info-block">
-                            <h3 class="t-label">Email</h3>
-                            <a href="mailto:adeelabbasipersonal@gmail.com" class="contact-link t-h4">adeelabbasipersonal@gmail.com</a>
-                        </div>
-                        
-                        <div class="contact-info-block">
-                            <h3 class="t-label">Direct WhatsApp</h3>
-                            <a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer" class="contact-link t-h4" style="color: var(--accent);"><span class="pulse-dot" style="display: inline-block; vertical-align: middle; margin-right: 8px;"></span>+92 321 5773211</a>
-                        </div>
-
-                        <div class="contact-info-block">
-                            <h3 class="t-label">Location</h3>
-                            <p class="t-body">Islamabad / Rawalpindi, Pakistan<br>Engineering Worldwide</p>
-                        </div>
-                        
-                        <div class="contact-info-block">
-                            <h3 class="t-label">Network</h3>
-                            <div class="social-links">
-                                <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
-                                <a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
-                                <a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer" class="social-link">WhatsApp</a>
-                            </div>
-                        </div>
-
-                        <div class="contact-info-block">
-                            <h3 class="t-label">Enterprise Contracts &amp; Verified Escrow</h3>
-                            <div class="platforms-links" style="display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2);">
-                                <a href="https://www.upwork.com/freelancers/~018cf4357c91d4e082" target="_blank" rel="noopener noreferrer" class="platform-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.15rem; background: rgba(29, 22, 17, 0.75); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); text-decoration: none; color: var(--text-primary); transition: all 0.3s ease;">
-                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                        <img src="assets/images/logos/upwork.png" alt="Upwork" style="height: 20px; width: auto; object-fit: contain;">
-                                        <div>
-                                            <span style="font-weight: 600; font-size: 0.9rem; display: block;">Upwork Enterprise Escrow</span>
-                                            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-tertiary);">Top-Rated Plus Verified</span>
-                                        </div>
-                                    </div>
-                                    <span style="color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem;">Engage ↗</span>
-                                </a>
-                                <a href="mailto:adeelabbasipersonal@gmail.com?subject=Schedule%20Architecture%20Discovery%20Call" class="platform-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.15rem; background: rgba(29, 22, 17, 0.75); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); text-decoration: none; color: var(--text-primary); transition: all 0.3s ease;">
-                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                        <span style="font-size: 1.1rem; color: var(--accent);">📅</span>
-                                        <div>
-                                            <span style="font-weight: 600; font-size: 0.9rem; display: block;">Direct Architecture Call</span>
-                                            <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-tertiary);">30-Min Technical Discovery</span>
-                                        </div>
-                                    </div>
-                                    <span style="color: var(--accent); font-family: var(--font-mono); font-size: 0.8rem;">Book ↗</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TIER 2: PROJECT ENGAGEMENT MODELS -->
-        <section class="engagement-models-section section" id="engagement-models">
-            <div class="container">
-                <div class="engagement-models-header reveal">
-                    <span class="section-label t-label" style="color: var(--accent); margin-bottom: var(--space-2); display: block;">TRANSPARENT COLLABORATION</span>
-                    <h2 class="t-h1">Project Engagement Models</h2>
-                    <p class="t-body-lg" style="color: var(--text-secondary); margin-top: var(--space-3);">
-                        We work with high-growth venture-backed startups and established market leaders through flexible, high-accountability engineering structures.
-                    </p>
-                </div>
-
-                <div class="engagement-grid reveal-stagger">
-                    <!-- Model 1: Fixed-Scope System Sprint -->
-                    <div class="engagement-card">
-                        <div>
-                            <span class="engagement-badge">01 // FIXED SCOPE</span>
-                            <h3 class="engagement-title">Product Sprint &amp; MVP</h3>
-                            <p class="engagement-desc">Targeted, fixed-bid delivery for well-defined web systems, native mobile platforms, or custom SaaS products. Ideal for launching fast with zero budget uncertainty.</p>
-                            <ul class="engagement-features-list">
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Comprehensive architectural spec &amp; wireframes</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Milestone-based escrow releases &amp; weekly demos</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>100% full IP &amp; source code handover</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>30-day post-launch warranty &amp; telemetry monitoring</span></li>
-                            </ul>
-                        </div>
-                        <div class="engagement-meta">
-                            <span class="engagement-timing">Delivery: 3 &mdash; 6 Weeks</span>
-                            <a href="#contact-form" class="btn btn-outline btn-sm">Select Model &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- Model 2: Dedicated Squad (Featured) -->
-                    <div class="engagement-card featured">
-                        <div>
-                            <span class="engagement-badge">02 // DEDICATED CAPACITY</span>
-                            <h3 class="engagement-title">Dedicated Engineering Squad</h3>
-                            <p class="engagement-desc">Full integration into your product team. A Principal Software Architect and UI Engineer working directly inside your Slack, GitHub, and daily standups.</p>
-                            <ul class="engagement-features-list">
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Dedicated senior engineering hours (40 hrs/wk)</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Direct Slack/Discord access &amp; real-time collaboration</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Rapid iteration &amp; daily production commits</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Flexible monthly capacity with zero lock-in</span></li>
-                            </ul>
-                        </div>
-                        <div class="engagement-meta">
-                            <span class="engagement-timing">Monthly Retainer // Flexible</span>
-                            <a href="#contact-form" class="btn btn-primary btn-sm">Select Model &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- Model 3: Architecture & Performance Advisory -->
-                    <div class="engagement-card">
-                        <div>
-                            <span class="engagement-badge">03 // STRATEGIC ADVISORY</span>
-                            <h3 class="engagement-title">Architecture &amp; Performance Audit</h3>
-                            <p class="engagement-desc">Deep-dive technical inspection of existing codebases, Web Audio DSP pipelines, WebGL rendering bottlenecks, and Core Web Vitals remediation.</p>
-                            <ul class="engagement-features-list">
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Comprehensive code &amp; dependency audit</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Memory leak, FPS &amp; network profiling</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Refactoring roadmap &amp; architectural blueprint</span></li>
-                                <li class="engagement-feature-item"><span>&check;</span> <span>Direct engineering leadership debrief</span></li>
-                            </ul>
-                        </div>
-                        <div class="engagement-meta">
-                            <span class="engagement-timing">Duration: 1 &mdash; 2 Weeks</span>
-                            <a href="#contact-form" class="btn btn-outline btn-sm">Select Model &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- TIER 3: GUARANTEES & ENGAGEMENT SLA -->
-        <section class="guarantees-section section" id="guarantees">
-            <div class="container">
-                <div class="section-header reveal text-center" style="margin-bottom: var(--space-8);">
-                    <span class="section-label t-label" style="color: var(--accent); margin-bottom: var(--space-2); display: block;">ENGINEERED ACCOUNTABILITY</span>
-                    <h2 class="t-h2">The ZERB Production Guarantee</h2>
-                    <p class="t-body" style="color: var(--text-secondary); max-width: 600px; margin: var(--space-2) auto 0;">
-                        Every client relationship is underpinned by strict contractual SLAs, absolute privacy, and uncompromised code quality.
-                    </p>
-                </div>
-
-                <div class="guarantees-grid reveal-stagger">
-                    <div class="guarantee-card">
-                        <span class="guarantee-icon">&#128274;</span>
-                        <h4 class="guarantee-title">Mutual NDA in 24 Hours</h4>
-                        <p class="guarantee-desc">Your intellectual property, proprietary algorithms, and trade secrets are protected before we discuss a single line of architecture.</p>
-                    </div>
-
-                    <div class="guarantee-card">
-                        <span class="guarantee-icon">&#128187;</span>
-                        <h4 class="guarantee-title">100% IP Ownership</h4>
-                        <p class="guarantee-desc">You retain full, unencumbered ownership of all repositories, design files, Figma libraries, and cloud infrastructure from day one.</p>
-                    </div>
-
-                    <div class="guarantee-card">
-                        <span class="guarantee-icon">&#9889;</span>
-                        <h4 class="guarantee-title">WCAG AA &amp; Performance SLA</h4>
-                        <p class="guarantee-desc">Guaranteed sub-second loading speeds, zero console warnings, and strict accessibility standards verified via automated telemetry suites.</p>
-                    </div>
-
-                    <div class="guarantee-card">
-                        <span class="guarantee-icon">&#128179;</span>
-                        <h4 class="guarantee-title">Escrow &amp; Milestone Billing</h4>
-                        <p class="guarantee-desc">Funds are held in secure escrow (Upwork Enterprise or Direct Escrow) and released only when each agreed sprint milestone passes QA.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-    
-    <!-- FOOTER (same as index.html) -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <a href="index.html" class="brand-logo footer-logo" style="font-size: 1.5rem;">ZERB</a>
-                    <p class="footer-brand-text">A software house that designs, engineers, and ships digital products. From concept to launch and beyond.</p>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Navigate</h3>
-                    <div class="footer-links-list">
-                        <a href="work.html">Work</a>
-                        <a href="services.html">Services</a>
-                        <a href="about.html">About</a>
-                        <a href="contact.html">Contact</a>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Connect</h3>
-                    <div class="footer-links-list">
-                        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2024 – 2026 ZERB. All rights reserved.</p>
-                <p>Designed & built by ZERB.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/pages/contact.js?v=2.1"></script>
-
-    <!-- GSAP & Lenis -->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
-    <!-- Core & Animations -->
-    <script src="js/core.js?v=2.1"></script>
-    <script src="js/animations.js?v=2.1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="js/core.js?v=5.0" defer></script>
+  <script src="js/animations.js?v=5.0" defer></script>
+  <script src="js/pages/contact.js?v=5.0" defer></script>
 </body>
 </html>

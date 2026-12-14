@@ -1,838 +1,567 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZERB — Services</title>
-    <meta name="description" content="Explore the services we offer at ZERB, including Web Development, App Development, Game Development, Graphic Design, Video Editing, and UI/UX Design.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
-    <link rel="stylesheet" href="css/design-system.css?v=3.0">
-    <link rel="stylesheet" href="css/components.css?v=3.0">
-    <link rel="stylesheet" href="css/layout.css?v=3.0">
-    <link rel="stylesheet" href="css/pages/services.css?v=3.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Capabilities &amp; Services — ZERB</title>
+  <meta name="description" content="Explore ZERB's six core engineering disciplines: Web & SaaS Systems, Mobile Apps, Game Engines, Graphic Design, Video Post-Production, and UI/UX Architecture.">
+  <meta name="theme-color" content="#0A0806">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0806' stroke='%23C89D6C' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='32' fill='%23DFBA8F'%3EZ%3C/text%3E%3C/svg%3E">
 
-    <meta name="theme-color" content="#0C0A09">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta property="og:title" content="ZERB — Premium Software House">
-    <meta property="og:description" content="We engineer digital products that move industries.">
-    <meta property="og:image" content="/og-image.jpg">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Lato:wght@300;400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Three.js for WebGL Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/design-system.css?v=5.0">
+  <link rel="stylesheet" href="css/layout.css?v=5.0">
+  <link rel="stylesheet" href="css/components.css?v=5.0">
+  <link rel="stylesheet" href="css/pages/services.css?v=5.0">
 </head>
-<body data-barba="wrapper">
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-    <!-- Page Transition Overlay -->
-    <div class="page-transition-overlay">
-        <div class="page-transition-logo">ZERB</div>
+  <!-- Floating Architectural Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-brand-group">
+        <a href="index.html" class="brand-logo" aria-label="ZERB Home">ZERB</a>
+        <span class="badge-status" id="nav-status-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Accepting Q1 Projects
+        </span>
+      </div>
+
+      <nav class="nav-links-desktop" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="work.html" class="nav-link">Work</a>
+        <a href="services.html" class="nav-link" aria-current="page">Services</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer" class="nav-github-pill" aria-label="ZERB GitHub Repositories">
+          <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+          <span class="repo-count">21+</span>
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-contact-nav" data-magnetic>
+          Start a project <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
     </div>
+  </header>
 
-    <div class="scroll-progress" aria-hidden="true"></div>
-    
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-        <div class="container nav-inner">
-            <a href="index.html" class="brand-logo">ZERB</a>
-            <div class="nav-links-desktop">
-                <a href="work.html" class="nav-link">Work</a>
-                <a href="services.html" class="nav-link" aria-current="page">Services</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="contact.html" class="btn btn-primary btn-contact-nav">Start a project <span class="arrow">→</span></a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+    <ul class="mobile-menu-links">
+      <li><a href="index.html" class="mobile-menu-link"><span>Home</span><span>01</span></a></li>
+      <li><a href="work.html" class="mobile-menu-link"><span>Work</span><span>02</span></a></li>
+      <li><a href="services.html" class="mobile-menu-link" aria-current="page"><span>Services</span><span>03</span></a></li>
+      <li><a href="about.html" class="mobile-menu-link"><span>About</span><span>04</span></a></li>
+      <li><a href="contact.html" class="mobile-menu-link"><span>Start a Project</span><span>&rarr;</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <!-- 1. SCULPTURAL SERVICES HERO -->
+    <section class="services-hero">
+      <img src="assets/images/studio-v5/cap-web.jpg" alt="" class="services-hero-bg" data-parallax="0.12" fetchpriority="high" width="1920" height="1080" aria-hidden="true">
+      <div class="services-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="services-hero-inner">
+          <span class="section-label">Capabilities &amp; Technical Matrix</span>
+          <h1 class="t-hero">What we <em class="gold">architect.</em></h1>
+          <p class="t-body-lg hero-subtext">
+            ZERB covers the complete production lifecycle — from high-concurrency cloud APIs and offline-first mobile architectures to Adobe-Certified visual identities and real-time simulations.
+          </p>
+
+          <div class="hero-discipline-pills" aria-label="Jump to dedicated discipline showcase">
+            <a href="services/web-development.html" class="hero-discipline-pill"><span class="pill-idx">01</span> Web Development</a>
+            <a href="services/app-development.html" class="hero-discipline-pill"><span class="pill-idx">02</span> Mobile &amp; Desktop Apps</a>
+            <a href="services/game-development.html" class="hero-discipline-pill"><span class="pill-idx">03</span> Game Systems</a>
+            <a href="services/graphic-design.html" class="hero-discipline-pill"><span class="pill-idx">04</span> Graphic Design</a>
+            <a href="services/video-editing.html" class="hero-discipline-pill"><span class="pill-idx">05</span> Video &amp; Motion</a>
+            <a href="services/ui-ux-design.html" class="hero-discipline-pill"><span class="pill-idx">06</span> UI/UX Architecture</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE SERVICE ARCHITECTURE INSPECTOR DECK -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-label">Architectural Matrix</span>
+          <h2 class="t-h1">Interactive Service <em class="gold">Inspector</em></h2>
+          <p class="t-body-lg">Inspect concrete production deliverables, latency benchmarks, and technology stacks by specialization.</p>
+        </div>
+
+        <div class="services-interactive-deck reveal" id="services-inspector-deck">
+          <div class="services-nav-tabs" role="tablist" aria-label="Product Specializations">
+            <button type="button" class="service-nav-btn active" id="tab-ecommerce" data-service-target="service-ecommerce" role="tab" aria-selected="true" aria-controls="service-ecommerce" tabindex="0">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              <span>E-Commerce Systems</span>
             </button>
+            <button type="button" class="service-nav-btn" id="tab-webdev" data-service-target="service-webdev" role="tab" aria-selected="false" aria-controls="service-webdev" tabindex="-1">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              <span>Web Development</span>
+            </button>
+            <button type="button" class="service-nav-btn" id="tab-webapps" data-service-target="service-webapps" role="tab" aria-selected="false" aria-controls="service-webapps" tabindex="-1">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span>Web Apps &amp; SaaS</span>
+            </button>
+            <button type="button" class="service-nav-btn" id="tab-mobile" data-service-target="service-mobile" role="tab" aria-selected="false" aria-controls="service-mobile" tabindex="-1">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              <span>Mobile Engineering</span>
+            </button>
+            <button type="button" class="service-nav-btn" id="tab-uiux" data-service-target="service-uiux" role="tab" aria-selected="false" aria-controls="service-uiux" tabindex="-1">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              <span>UI/UX Systems</span>
+            </button>
+          </div>
+
+          <div class="service-pane active" id="service-ecommerce" role="tabpanel" aria-labelledby="tab-ecommerce" tabindex="0">
+            <div class="service-detail-col">
+              <span class="service-badge-pill">HIGH-CONVERSION ARCHITECTURE</span>
+              <h3 class="service-headline">Scalable E-Commerce &amp; Headless Storefronts</h3>
+              <p class="service-desc">Bespoke digital flagships engineered with sub-second edge rendering, deterministic checkout webhooks, multi-currency reconciliation, and automated licensing.</p>
+              <div class="service-deliverables-grid">
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Headless Shopify &amp; Stripe Webhooks</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Sub-Second Edge Product Pages</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Dynamic ReportLab DRM &amp; Asset Vault</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Atomic Inventory Concurrency Locks</span></div>
+              </div>
+              <div class="service-stack-wrap">
+                <span class="service-stack-pill">Next.js 15</span>
+                <span class="service-stack-pill">Stripe &amp; Razorpay</span>
+                <span class="service-stack-pill">Python Flask</span>
+                <span class="service-stack-pill">PostgreSQL</span>
+                <span class="service-stack-pill">Redis</span>
+              </div>
+            </div>
+            <div class="service-telemetry-deck">
+              <div class="telemetry-deck-header">
+                <div class="telemetry-deck-dots" aria-hidden="true"><span class="telemetry-dot"></span><span class="telemetry-dot"></span><span class="telemetry-dot"></span></div>
+                <span class="telemetry-deck-status">LIVE TELEMETRY // CHECKOUT ENGINE</span>
+              </div>
+              <div class="telemetry-kpis">
+                <div class="telemetry-kpi-item"><span class="kpi-val">+38.4%</span><span class="kpi-label">Conversion Lift</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">&lt; 0.9s</span><span class="kpi-label">Median LCP</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">120 ms</span><span class="kpi-label">Webhook Finalize</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">99.99%</span><span class="kpi-label">Settlement SLA</span></div>
+              </div>
+              <pre class="telemetry-code-box"><code><span class="code-highlight">const</span> tx = <span class="code-highlight">await</span> zerbCheckout.verifySignature(payload);
+<span class="code-success">&#10003; Ledger Locked:</span> SHA-256 receipt &amp; PDF DRM emitted in 118ms</code></pre>
+            </div>
+          </div>
+
+          <div class="service-pane" id="service-webdev" role="tabpanel" aria-labelledby="tab-webdev" hidden="until-found">
+            <div class="service-detail-col">
+              <span class="service-badge-pill">FULL-STACK PRODUCTION</span>
+              <h3 class="service-headline">Full-Stack Web Development &amp; Platforms</h3>
+              <p class="service-desc">Clean semantic frontends backed by decoupled FastAPI/Node REST services, indexed relational persistence, SEO structured schema, and strict Lighthouse performance budgets.</p>
+              <div class="service-deliverables-grid">
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Modular FastAPI &amp; TypeScript APIs</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>PostgreSQL Indexing &amp; Migrations</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>WebGL Interactive Hero Scenes</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Technical SEO &amp; Core Web Vitals</span></div>
+              </div>
+              <div class="service-stack-wrap">
+                <span class="service-stack-pill">React 19</span>
+                <span class="service-stack-pill">TypeScript</span>
+                <span class="service-stack-pill">FastAPI</span>
+                <span class="service-stack-pill">Docker</span>
+                <span class="service-stack-pill">Three.js</span>
+              </div>
+            </div>
+            <div class="service-telemetry-deck">
+              <div class="telemetry-deck-header">
+                <div class="telemetry-deck-dots" aria-hidden="true"><span class="telemetry-dot"></span><span class="telemetry-dot"></span><span class="telemetry-dot"></span></div>
+                <span class="telemetry-deck-status">LIGHTHOUSE AUDIT // EDGE CLUSTER</span>
+              </div>
+              <div class="telemetry-kpis">
+                <div class="telemetry-kpi-item"><span class="kpi-val">100 / 100</span><span class="kpi-label">Performance</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">&lt; 0.4s</span><span class="kpi-label">First Contentful</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">100%</span><span class="kpi-label">Type Safety</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">0.00</span><span class="kpi-label">Layout Shift</span></div>
+              </div>
+              <pre class="telemetry-code-box"><code><span class="code-highlight">GET</span> /api/v5/health -&gt; 200 OK (edge-cache HIT, 11ms)
+<span class="code-success">&#10003; Bundle Verified:</span> Strict CSP + zero tracker bloat</code></pre>
+            </div>
+          </div>
+
+          <div class="service-pane" id="service-webapps" role="tabpanel" aria-labelledby="tab-webapps" hidden="until-found">
+            <div class="service-detail-col">
+              <span class="service-badge-pill">REACTIVE CLOUD PLATFORMS</span>
+              <h3 class="service-headline">Complex Web Applications &amp; Cloud SaaS</h3>
+              <p class="service-desc">Low-latency multi-tenant applications, Gemini AI workflow pipelines with Python pre-sanitization, WebSocket collaboration canvases, and RBAC permission boundaries.</p>
+              <div class="service-deliverables-grid">
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Token-Optimized LLM Data Pipelines</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>WebSocket &amp; SSE Realtime Streams</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Role-Based Tenant Access Control</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Sample-Accurate Web Audio Engines</span></div>
+              </div>
+              <div class="service-stack-wrap">
+                <span class="service-stack-pill">Python Async</span>
+                <span class="service-stack-pill">Gemini API</span>
+                <span class="service-stack-pill">WebSockets</span>
+                <span class="service-stack-pill">Web Audio DSP</span>
+                <span class="service-stack-pill">SQLAlchemy</span>
+              </div>
+            </div>
+            <div class="service-telemetry-deck">
+              <div class="telemetry-deck-header">
+                <div class="telemetry-deck-dots" aria-hidden="true"><span class="telemetry-dot"></span><span class="telemetry-dot"></span><span class="telemetry-dot"></span></div>
+                <span class="telemetry-deck-status">AI SYNTHESIS &amp; DSP ENGINE</span>
+              </div>
+              <div class="telemetry-kpis">
+                <div class="telemetry-kpi-item"><span class="kpi-val">-65%</span><span class="kpi-label">LLM Token Cost</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">&lt; 16 ms</span><span class="kpi-label">State Sync</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">10k+</span><span class="kpi-label">Concurrent Sockets</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">99.99%</span><span class="kpi-label">Cloud Uptime</span></div>
+              </div>
+              <pre class="telemetry-code-box"><code><span class="code-highlight">trafilatura.extract</span>(raw_html) -&gt; token_reduction: 65.2%
+<span class="code-success">&#10003; DSP Lookahead Active:</span> 100ms audio frame buffer locked</code></pre>
+            </div>
+          </div>
+
+          <div class="service-pane" id="service-mobile" role="tabpanel" aria-labelledby="tab-mobile" hidden="until-found">
+            <div class="service-detail-col">
+              <span class="service-badge-pill">CROSS-PLATFORM PRECISION</span>
+              <h3 class="service-headline">Native &amp; Cross-Platform Mobile Applications</h3>
+              <p class="service-desc">Offline-resilient iOS, Android, and desktop companion apps pairing hardware biometrics, background SQLite sync queues, and buttery 60FPS gesture physics.</p>
+              <div class="service-deliverables-grid">
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Single-Codebase Flutter &amp; RN Builds</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>SQLite Offline-First Sync Queues</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>FaceID &amp; Biometric Auth Vaults</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>PyInstaller Windows Desktop Utilities</span></div>
+              </div>
+              <div class="service-stack-wrap">
+                <span class="service-stack-pill">Flutter</span>
+                <span class="service-stack-pill">React Native</span>
+                <span class="service-stack-pill">SQLite WAL</span>
+                <span class="service-stack-pill">Swift / Kotlin</span>
+                <span class="service-stack-pill">PyInstaller</span>
+              </div>
+            </div>
+            <div class="service-telemetry-deck">
+              <div class="telemetry-deck-header">
+                <div class="telemetry-deck-dots" aria-hidden="true"><span class="telemetry-dot"></span><span class="telemetry-dot"></span><span class="telemetry-dot"></span></div>
+                <span class="telemetry-deck-status">MOBILE PROFILER // RELEASE BUILD</span>
+              </div>
+              <div class="telemetry-kpis">
+                <div class="telemetry-kpi-item"><span class="kpi-val">60 FPS</span><span class="kpi-label">Scroll Cadence</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">&lt; 18 MB</span><span class="kpi-label">IPA / APK Binary</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">100%</span><span class="kpi-label">Offline Queuing</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">0</span><span class="kpi-label">Frame Drops</span></div>
+              </div>
+              <pre class="telemetry-code-box"><code><span class="code-highlight">flutter build</span> --release --split-per-abi
+<span class="code-success">&#10003; Biometric Vault:</span> Encrypted SQLite keyset verified</code></pre>
+            </div>
+          </div>
+
+          <div class="service-pane" id="service-uiux" role="tabpanel" aria-labelledby="tab-uiux" hidden="until-found">
+            <div class="service-detail-col">
+              <span class="service-badge-pill">DESIGN SYSTEMS &amp; TOKENS</span>
+              <h3 class="service-headline">UI/UX Architecture &amp; Brand Systems</h3>
+              <p class="service-desc">High-contrast typographic interfaces, W3C design token hierarchies, conversion-audited checkout flows, and interactive motion prototypes shipped cleanly in CSS/React.</p>
+              <div class="service-deliverables-grid">
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Figma Token Libraries (Light/Dark)</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>WCAG 2.1 AA Contrast Verification</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>High-Density Data Table Ergonomics</span></div>
+                <div class="service-deliverable-item"><span class="service-check-icon" aria-hidden="true">&#10003;</span><span>Zero-Drift CSS Variable Implementation</span></div>
+              </div>
+              <div class="service-stack-wrap">
+                <span class="service-stack-pill">Figma Tokens</span>
+                <span class="service-stack-pill">CSS Custom Props</span>
+                <span class="service-stack-pill">WCAG 2.1 AA</span>
+                <span class="service-stack-pill">OKLCH Color</span>
+                <span class="service-stack-pill">Motion UX</span>
+              </div>
+            </div>
+            <div class="service-telemetry-deck">
+              <div class="telemetry-deck-header">
+                <div class="telemetry-deck-dots" aria-hidden="true"><span class="telemetry-dot"></span><span class="telemetry-dot"></span><span class="telemetry-dot"></span></div>
+                <span class="telemetry-deck-status">DESIGN QA // TOKEN VALIDATOR</span>
+              </div>
+              <div class="telemetry-kpis">
+                <div class="telemetry-kpi-item"><span class="kpi-val">100%</span><span class="kpi-label">Token Parity</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">8px</span><span class="kpi-label">Rhythmic Cadence</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">&ge; 4.5:1</span><span class="kpi-label">AA Text Contrast</span></div>
+                <div class="telemetry-kpi-item"><span class="kpi-val">0 px</span><span class="kpi-label">Handoff Drift</span></div>
+              </div>
+              <pre class="telemetry-code-box"><code><span class="code-highlight">style-dictionary build</span> -&gt; tokens.css + tailwind.theme
+<span class="code-success">&#10003; Audit Passed:</span> Reduced-motion &amp; keyboard focus verified</code></pre>
+            </div>
+          </div>
         </div>
-    </nav>
-    <div class="mobile-overlay" id="mobile-overlay"></div>
-    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile menu">
-        <ul class="mobile-menu-links">
-            <li><a href="work.html" class="mobile-menu-link">Work</a></li>
-            <li><a href="services.html" class="mobile-menu-link">Services</a></li>
-            <li><a href="about.html" class="mobile-menu-link">About</a></li>
-            <li><a href="contact.html" class="mobile-menu-link">Contact</a></li>
-        </ul>
+      </div>
+    </section>
+
+    <!-- 3. SIX CORE DISCIPLINES VISUAL EDITORIAL SHOWCASE -->
+    <section class="section bg-surface" id="all-capabilities">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-label">Full-Spectrum Delivery</span>
+          <h2 class="t-h1">The Six Core <em class="gold">Disciplines</em></h2>
+          <p class="t-body-lg">Enter any dedicated studio showcase to examine specialized services, real production builds, and workflows.</p>
+        </div>
+
+        <div class="editorial-bento-grid reveal-stagger">
+          <!-- 01 Web -->
+          <article class="editorial-bento-card" data-cursor="EXPLORE">
+            <div class="editorial-card-media curtain-media">
+              <img src="assets/images/studio-v5/cap-web.jpg" alt="Layered smoked-obsidian glass circuit architecture for Web Systems" loading="lazy" width="760" height="428">
+              <div class="editorial-media-scrim" aria-hidden="true"></div>
+              <div class="editorial-media-overlay">
+                <span class="editorial-ghost-num">01</span>
+                <span class="editorial-category-pill">Full-Stack Web</span>
+              </div>
+            </div>
+            <div class="editorial-card-body">
+              <h3 class="editorial-card-title">Web Development &amp; Systems Architecture</h3>
+              <p class="editorial-card-desc">End-to-end engineering for SaaS platforms, headless stores, WebGL showcases, and FastAPI backends crafted for durability and zero layout shift.</p>
+              <div class="editorial-features-grid">
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Next.js &amp; React SSR</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>FastAPI &amp; Flask Services</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>PostgreSQL &amp; Redis</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Stripe &amp; Webhook Ledgers</span></div>
+              </div>
+              <div class="editorial-telemetry-row">
+                <span class="editorial-telemetry-label">SLA Target</span>
+                <span class="editorial-telemetry-val">99.99% Uptime // LCP &lt; 0.8s</span>
+              </div>
+              <div class="editorial-card-actions">
+                <a href="services/web-development.html" class="btn btn-primary btn-sm">Explore Web Showcase <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="contact.html?service=web" class="btn btn-outline btn-sm">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 App -->
+          <article class="editorial-bento-card" data-cursor="EXPLORE">
+            <div class="editorial-card-media curtain-media">
+              <img src="assets/images/studio-v5/cap-mobile.jpg" alt="Matte titanium mobile device above obsidian plinth with golden acoustic waveform" loading="lazy" width="760" height="428">
+              <div class="editorial-media-scrim" aria-hidden="true"></div>
+              <div class="editorial-media-overlay">
+                <span class="editorial-ghost-num">02</span>
+                <span class="editorial-category-pill">Mobile &amp; Desktop</span>
+              </div>
+            </div>
+            <div class="editorial-card-body">
+              <h3 class="editorial-card-title">Mobile App Development &amp; Native Systems</h3>
+              <p class="editorial-card-desc">Cross-platform mobile experiences and standalone Windows utilities with offline SQLite resilience, biometric encryption, and sub-20MB builds.</p>
+              <div class="editorial-features-grid">
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Flutter &amp; React Native</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Offline SQLite WAL Sync</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Biometric Keystore Auth</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Windows Desktop EXE</span></div>
+              </div>
+              <div class="editorial-telemetry-row">
+                <span class="editorial-telemetry-label">SLA Target</span>
+                <span class="editorial-telemetry-val">Bundle -42% // 60 FPS Fluidity</span>
+              </div>
+              <div class="editorial-card-actions">
+                <a href="services/app-development.html" class="btn btn-primary btn-sm">Explore App Showcase <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="contact.html?service=app" class="btn btn-outline btn-sm">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Game -->
+          <article class="editorial-bento-card" data-cursor="EXPLORE">
+            <div class="editorial-card-media curtain-media">
+              <img src="assets/images/studio-v5/cap-game.jpg" alt="Floating obsidian monoliths and metallic wireframe geodesic spheres in volumetric amber light" loading="lazy" width="760" height="428">
+              <div class="editorial-media-scrim" aria-hidden="true"></div>
+              <div class="editorial-media-overlay">
+                <span class="editorial-ghost-num">03</span>
+                <span class="editorial-category-pill">Engines &amp; Realtime</span>
+              </div>
+            </div>
+            <div class="editorial-card-body">
+              <h3 class="editorial-card-title">Game Development &amp; Physics Engines</h3>
+              <p class="editorial-card-desc">Deterministic tick loops, custom collision solvers, Unity C# gameplay frameworks, and browser-native Canvas/WebGL interactive simulations.</p>
+              <div class="editorial-features-grid">
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Unity &amp; Custom Physics</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Deterministic State Loops</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Spatial Audio Integration</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Procedural Level Graphs</span></div>
+              </div>
+              <div class="editorial-telemetry-row">
+                <span class="editorial-telemetry-label">SLA Target</span>
+                <span class="editorial-telemetry-val">Locked 60 FPS // 0ms Audio Drift</span>
+              </div>
+              <div class="editorial-card-actions">
+                <a href="services/game-development.html" class="btn btn-primary btn-sm">Explore Game Showcase <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="contact.html?service=game" class="btn btn-outline btn-sm">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Graphic Design -->
+          <article class="editorial-bento-card" data-cursor="EXPLORE">
+            <div class="editorial-card-media curtain-media">
+              <img src="assets/images/graphic-design/Graphics/impose1.jpg" alt="Matte obsidian corporate identity packaging and champagne-gold foil stationery collateral" loading="lazy" width="760" height="428">
+              <div class="editorial-media-scrim" aria-hidden="true"></div>
+              <div class="editorial-media-overlay">
+                <span class="editorial-ghost-num">04</span>
+                <span class="editorial-category-pill">Adobe Certified Studio</span>
+              </div>
+            </div>
+            <div class="editorial-card-body">
+              <h3 class="editorial-card-title">Graphic Design &amp; Brand Systems</h3>
+              <p class="editorial-card-desc">Adobe-Certified archival photo restoration, precision studio retouching, vector brand books, and packaging engineered for crisp visual authority.</p>
+              <div class="editorial-features-grid">
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Archival Photo Restoration</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Commercial Compositing</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Scalable Vector Identities</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Print-Ready Editorial Kits</span></div>
+              </div>
+              <div class="editorial-telemetry-row">
+                <span class="editorial-telemetry-label">SLA Target</span>
+                <span class="editorial-telemetry-val">Adobe Certified // 100% Vector</span>
+              </div>
+              <div class="editorial-card-actions">
+                <a href="services/graphic-design.html" class="btn btn-primary btn-sm">Explore Visual Studio <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="contact.html?service=graphic" class="btn btn-outline btn-sm">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 Video Editing -->
+          <article class="editorial-bento-card" data-cursor="EXPLORE">
+            <div class="editorial-card-media curtain-media">
+              <img src="assets/images/studio-v5/cap-ai.jpg" alt="Glowing golden optical prism pathways representing kinetic motion production" loading="lazy" width="760" height="428">
+              <div class="editorial-media-scrim" aria-hidden="true"></div>
+              <div class="editorial-media-overlay">
+                <span class="editorial-ghost-num">05</span>
+                <span class="editorial-category-pill">Motion &amp; Grading</span>
+              </div>
+            </div>
+            <div class="editorial-card-body">
+              <h3 class="editorial-card-title">Video Editing &amp; Motion Design</h3>
+              <p class="editorial-card-desc">4K SaaS product launch reels, kinetic typography choreography, DaVinci color grading, and narrative edits engineered for maximum viewer retention.</p>
+              <div class="editorial-features-grid">
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Product UI Launch Films</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>After Effects Choreography</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>DaVinci HDR Color Grading</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Sound Design &amp; Mastering</span></div>
+              </div>
+              <div class="editorial-telemetry-row">
+                <span class="editorial-telemetry-label">SLA Target</span>
+                <span class="editorial-telemetry-val">4K ProRes // Frame-Accurate Cuts</span>
+              </div>
+              <div class="editorial-card-actions">
+                <a href="services/video-editing.html" class="btn btn-primary btn-sm">Explore Video Showcase <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="contact.html?service=video" class="btn btn-outline btn-sm">Inquire</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 UI/UX -->
+          <article class="editorial-bento-card" data-cursor="EXPLORE">
+            <div class="editorial-card-media curtain-media">
+              <img src="assets/images/studio-v5/cap-uiux.jpg" alt="ZERB Obsidian and Champagne Gold W3C Design System Token Architecture board" loading="lazy" width="760" height="428">
+              <div class="editorial-media-scrim" aria-hidden="true"></div>
+              <div class="editorial-media-overlay">
+                <span class="editorial-ghost-num">06</span>
+                <span class="editorial-category-pill">Product Interfaces</span>
+              </div>
+            </div>
+            <div class="editorial-card-body">
+              <h3 class="editorial-card-title">UI/UX Architecture &amp; Product Design</h3>
+              <p class="editorial-card-desc">Research-backed information architecture, scalable design token systems, WCAG AA enterprise interfaces, and interactive high-conversion web flows.</p>
+              <div class="editorial-features-grid">
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Multi-Brand Design Tokens</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>Interactive Figma Prototypes</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>SaaS Workflow Audits</span></div>
+                <div class="editorial-feature-item"><span class="feature-dot">&bull;</span><span>WCAG 2.1 AA Compliance</span></div>
+              </div>
+              <div class="editorial-telemetry-row">
+                <span class="editorial-telemetry-label">SLA Target</span>
+                <span class="editorial-telemetry-val">WCAG AA // Zero Handoff Drift</span>
+              </div>
+              <div class="editorial-card-actions">
+                <a href="services/ui-ux-design.html" class="btn btn-primary btn-sm">Explore UI/UX Studio <span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <a href="contact.html?service=uiux" class="btn btn-outline btn-sm">Inquire</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MONUMENTAL BOTTOM CTA -->
+    <section class="cta-band">
+      <div class="container reveal">
+        <span class="section-label">Commission a Discipline</span>
+        <h2 class="t-display">Ready to build something <em class="gold">unmistakable?</em></h2>
+        <p class="t-body-lg">Share your technical goals or product bottlenecks directly with our lead engineering team and receive an architectural roadmap within 24 hours.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg" data-magnetic>
+          Start a Project <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Monumental Studio Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">ZERB</a>
+          <p class="footer-brand-text">Independent Software Engineering Atelier &amp; Digital Product Studio building permanent, inspectable infrastructure with complete IP ownership.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Selected Work</a></li>
+            <li><a href="services.html">Services Directory</a></li>
+            <li><a href="about.html">About Studio</a></li>
+            <li><a href="contact.html">Start a Project</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Capabilities</h4>
+          <ul class="footer-links-list">
+            <li><a href="services/web-development.html">Web Development</a></li>
+            <li><a href="services/app-development.html">App Development</a></li>
+            <li><a href="services/game-development.html">Game Development</a></li>
+            <li><a href="services/ui-ux-design.html">UI/UX Architecture</a></li>
+            <li><a href="services/graphic-design.html">Graphic Design</a></li>
+            <li><a href="services/video-editing.html">Video Production</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Connect</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub (21+ Repos)</a></li>
+            <li><a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+            <li><a href="mailto:adeelabbasipersonal@gmail.com">adeelabbasipersonal@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
+    <div class="footer-massive-text" aria-hidden="true">ZERB</div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ZERB Studio &mdash; Adeel Abbasi. All rights reserved.</span>
+      <span>Engineered from First Principles &bull; UTC+5</span>
+    </div>
+  </footer>
 
-    <main>
-        <section class="services-hero section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label t-label">Our Capabilities</span>
-                    <h1 class="t-display">What we build.</h1>
-                    <p class="t-body-lg hero-subtext">We transform bold ideas into exceptional digital experiences, mastering the intersection of design, engineering, and storytelling.</p>
-                </div>
-
-                <!-- Fast Directory Pills -->
-                <div class="capabilities-quick-grid reveal" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-3); margin-top: var(--space-8);">
-                    <a href="services/web-development.html" class="capability-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); text-decoration: none; color: var(--text-primary); transition: all var(--duration-normal) var(--ease-out);">
-                        <span style="font-weight: 600; font-size: 0.95rem;">Web Dev</span>
-                        <span style="color: var(--accent);">→</span>
-                    </a>
-                    <a href="services/app-development.html" class="capability-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); text-decoration: none; color: var(--text-primary); transition: all var(--duration-normal) var(--ease-out);">
-                        <span style="font-weight: 600; font-size: 0.95rem;">App Dev</span>
-                        <span style="color: var(--accent);">→</span>
-                    </a>
-                    <a href="services/game-development.html" class="capability-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); text-decoration: none; color: var(--text-primary); transition: all var(--duration-normal) var(--ease-out);">
-                        <span style="font-weight: 600; font-size: 0.95rem;">Game Dev</span>
-                        <span style="color: var(--accent);">→</span>
-                    </a>
-                    <a href="services/graphic-design.html" class="capability-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); text-decoration: none; color: var(--text-primary); transition: all var(--duration-normal) var(--ease-out);">
-                        <span style="font-weight: 600; font-size: 0.95rem;">Graphic Design</span>
-                        <span style="color: var(--accent);">→</span>
-                    </a>
-                    <a href="services/video-editing.html" class="capability-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); text-decoration: none; color: var(--text-primary); transition: all var(--duration-normal) var(--ease-out);">
-                        <span style="font-weight: 600; font-size: 0.95rem;">Video Editing</span>
-                        <span style="color: var(--accent);">→</span>
-                    </a>
-                    <a href="services/ui-ux-design.html" class="capability-chip" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); text-decoration: none; color: var(--text-primary); transition: all var(--duration-normal) var(--ease-out);">
-                        <span style="font-weight: 600; font-size: 0.95rem;">UI/UX Design</span>
-                        <span style="color: var(--accent);">→</span>
-                    </a>
-                </div>
-
-                <!-- INTERACTIVE SERVICES COMMAND DECK -->
-                <div style="margin-top: var(--space-8); margin-bottom: var(--space-4);">
-                    <span class="section-label" style="color: var(--accent); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;">INTERACTIVE ARCHITECTURE SUITE</span>
-                    <h2 class="t-h2" style="color: var(--text-primary); margin-top: 6px; font-family: var(--font-headline);">Interactive Service Inspector</h2>
-                    <p class="t-body" style="color: var(--text-secondary); max-width: 680px; margin-top: var(--space-2);">
-                        Select a discipline below to review our production deliverables, technology stack, and real-time performance telemetry.
-                    </p>
-                </div>
-
-                <div class="services-interactive-deck">
-                    <!-- Navigation Tabs -->
-                    <div class="services-nav-tabs" role="tablist" aria-label="Service disciplines">
-                        <button class="service-nav-btn active" data-service-target="service-ecommerce" role="tab" aria-selected="true">
-                            <span class="service-icon">🛒</span>
-                            <span>E-Commerce Solutions</span>
-                        </button>
-                        <button class="service-nav-btn" data-service-target="service-webdev" role="tab" aria-selected="false">
-                            <span class="service-icon">🌐</span>
-                            <span>Web Development</span>
-                        </button>
-                        <button class="service-nav-btn" data-service-target="service-webapps" role="tab" aria-selected="false">
-                            <span class="service-icon">⚡</span>
-                            <span>Web Apps &amp; SaaS</span>
-                        </button>
-                        <button class="service-nav-btn" data-service-target="service-mobile" role="tab" aria-selected="false">
-                            <span class="service-icon">📱</span>
-                            <span>Mobile Apps</span>
-                        </button>
-                        <button class="service-nav-btn" data-service-target="service-uiux" role="tab" aria-selected="false">
-                            <span class="service-icon">🎨</span>
-                            <span>UI/UX Architecture</span>
-                        </button>
-                    </div>
-
-                    <!-- Pane 1: E-COMMERCE -->
-                    <div class="service-pane active" id="service-ecommerce" role="tabpanel">
-                        <div class="service-detail-col">
-                            <span class="service-badge-pill">&#9679; HIGH-CONVERSION ARCHITECTURE</span>
-                            <h3 class="service-headline">Scalable E-Commerce &amp; Headless Storefronts</h3>
-                            <p class="service-desc">
-                                We architect high-performance, conversion-engineered e-commerce ecosystems. By decoupling the frontend with headless Next.js Commerce and integrating custom checkout pipelines, we deliver sub-second product pages, international multi-currency billing, and seamless ERP/inventory synchronization.
-                            </p>
-                            <div class="service-deliverables-grid">
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Headless Shopify Plus &amp; Next.js Commerce</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Custom Stripe &amp; Global Payment Checkouts</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Real-Time Inventory Webhooks &amp; DSP Sync</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Sub-Second Page Loads (&lt; 0.9s Median LCP)</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Automated Cart Recovery &amp; Retention Funnels</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Conversion Rate Optimization (CRO) Infrastructure</span>
-                                </div>
-                            </div>
-                            <div class="service-stack-wrap">
-                                <span class="service-stack-pill">Next.js Commerce</span>
-                                <span class="service-stack-pill">Shopify Plus</span>
-                                <span class="service-stack-pill">Stripe API</span>
-                                <span class="service-stack-pill">TypeScript</span>
-                                <span class="service-stack-pill">TailwindCSS</span>
-                                <span class="service-stack-pill">PostgreSQL</span>
-                                <span class="service-stack-pill">Redis</span>
-                            </div>
-                            <div style="margin-top: var(--space-4);">
-                                <a href="contact.html?service=ecommerce" class="btn btn-primary">
-                                    Engineer Your Store <span class="arrow">&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="service-telemetry-deck">
-                            <div class="telemetry-deck-header">
-                                <div class="telemetry-deck-dots">
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                </div>
-                                <span class="telemetry-deck-status">🟢 PRODUCTION VERIFIED</span>
-                            </div>
-                            <div class="telemetry-kpis">
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">+38.4%</span>
-                                    <span class="kpi-label">Conversion Lift</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">&lt; 0.9s</span>
-                                    <span class="kpi-label">Median LCP</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">120 ms</span>
-                                    <span class="kpi-label">Checkout Latency</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">99.99%</span>
-                                    <span class="kpi-label">Payment Uptime</span>
-                                </div>
-                            </div>
-                            <div class="telemetry-code-box">
-                                <div><span class="code-highlight">$ zerb deploy</span> --channel=ecommerce --production</div>
-                                <div><span class="code-success">&#10004;</span> CDN Edge Caching: 285+ Global PoPs</div>
-                                <div><span class="code-success">&#10004;</span> Stripe Engine: Multi-Currency Active</div>
-                                <div><span class="code-success">&#10004;</span> Cart Latency: 42ms (Zero Lock contention)</div>
-                                <div><span class="code-success">&#10004;</span> Core Web Vitals: 100/100 Passed</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pane 2: WEB DEVELOPMENT -->
-                    <div class="service-pane" id="service-webdev" role="tabpanel">
-                        <div class="service-detail-col">
-                            <span class="service-badge-pill">&#9679; FULL-STACK PRODUCTION</span>
-                            <h3 class="service-headline">Full-Stack Web Development &amp; Platforms</h3>
-                            <p class="service-desc">
-                                We build modern corporate platforms, portfolio flagships, and web software designed from first principles. Clean semantic HTML, fluid motion systems (GSAP / Three.js), high performance, and zero bloat &mdash; tailored to establish unmistakable digital leadership.
-                            </p>
-                            <div class="service-deliverables-grid">
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Bespoke Full-Stack React &amp; Next.js Engineering</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Fluid GSAP, Lenis Smooth Scroll &amp; WebGL Motion</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Headless CMS Architecture (Sanity, Strapi, MDX)</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>100/100 Lighthouse Performance &amp; Technical SEO</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Fully Accessible Semantic Standards (WCAG 2.1 AA)</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Zero-Bloat First-Principle Engineering</span>
-                                </div>
-                            </div>
-                            <div class="service-stack-wrap">
-                                <span class="service-stack-pill">Next.js 14/15</span>
-                                <span class="service-stack-pill">React 19</span>
-                                <span class="service-stack-pill">TypeScript</span>
-                                <span class="service-stack-pill">Node.js</span>
-                                <span class="service-stack-pill">GSAP</span>
-                                <span class="service-stack-pill">Three.js</span>
-                                <span class="service-stack-pill">TailwindCSS</span>
-                            </div>
-                            <div style="margin-top: var(--space-4);">
-                                <a href="contact.html?service=web-dev" class="btn btn-primary">
-                                    Start Web Development <span class="arrow">&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="service-telemetry-deck">
-                            <div class="telemetry-deck-header">
-                                <div class="telemetry-deck-dots">
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                </div>
-                                <span class="telemetry-deck-status">🟢 100/100 LIGHTHOUSE</span>
-                            </div>
-                            <div class="telemetry-kpis">
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">100 / 100</span>
-                                    <span class="kpi-label">Performance</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">&lt; 0.4s</span>
-                                    <span class="kpi-label">First Contentful Paint</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">100%</span>
-                                    <span class="kpi-label">Type Safety</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">0.00</span>
-                                    <span class="kpi-label">Cumulative Layout Shift</span>
-                                </div>
-                            </div>
-                            <div class="telemetry-code-box">
-                                <div><span class="code-highlight">$ zerb audit</span> --target=web-production</div>
-                                <div><span class="code-success">&#10004;</span> Semantic HTML5: Verified Strict</div>
-                                <div><span class="code-success">&#10004;</span> CSS Tokens: Synchronized 100%</div>
-                                <div><span class="code-success">&#10004;</span> Asset Tree: AVIF/WebP Auto-Optimized</div>
-                                <div><span class="code-success">&#10004;</span> SSR Stream: Hydration Completed in 8ms</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pane 3: WEB APPS & SAAS -->
-                    <div class="service-pane" id="service-webapps" role="tabpanel">
-                        <div class="service-detail-col">
-                            <span class="service-badge-pill">&#9679; REACTIVE CLOUD PLATFORMS</span>
-                            <h3 class="service-headline">Complex Web Applications &amp; Cloud SaaS</h3>
-                            <p class="service-desc">
-                                We architect robust, data-dense web applications capable of handling complex operations at scale. From real-time telemetry dashboards and native Web Audio DSP engines to autonomous AI workflow pipelines, we engineer browser-native software with desktop-grade responsiveness.
-                            </p>
-                            <div class="service-deliverables-grid">
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Reactive Single-Page &amp; Cloud SaaS Architectures</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Real-Time WebSocket Streaming &amp; State Sync</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Native Web Audio DSP &amp; High-Speed Canvas Engines</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Autonomous AI Pipelines &amp; Agent Infrastructure</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Enterprise Auth (OAuth2, Auth0, Role-Based Access)</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Automated CI/CD, Docker &amp; Cloud Scale Deployment</span>
-                                </div>
-                            </div>
-                            <div class="service-stack-wrap">
-                                <span class="service-stack-pill">TypeScript</span>
-                                <span class="service-stack-pill">WebSockets</span>
-                                <span class="service-stack-pill">Web Audio DSP</span>
-                                <span class="service-stack-pill">FastAPI</span>
-                                <span class="service-stack-pill">Python</span>
-                                <span class="service-stack-pill">PostgreSQL</span>
-                                <span class="service-stack-pill">Docker</span>
-                            </div>
-                            <div style="margin-top: var(--space-4);">
-                                <a href="contact.html?service=web-apps" class="btn btn-primary">
-                                    Build Your Web App <span class="arrow">&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="service-telemetry-deck">
-                            <div class="telemetry-deck-header">
-                                <div class="telemetry-deck-dots">
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                </div>
-                                <span class="telemetry-deck-status">🟢 LOW-LATENCY DSP ENGINE</span>
-                            </div>
-                            <div class="telemetry-kpis">
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">0 ms</span>
-                                    <span class="kpi-label">DSP Lookahead</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">&lt; 16 ms</span>
-                                    <span class="kpi-label">WebSocket Sync</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">10k+</span>
-                                    <span class="kpi-label">Req / Sec Capable</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">99.999%</span>
-                                    <span class="kpi-label">Cloud Availability</span>
-                                </div>
-                            </div>
-                            <div class="telemetry-code-box">
-                                <div><span class="code-highlight">$ sys.stream</span> --audio-engine --realtime</div>
-                                <div><span class="code-success">&#10004;</span> AudioContext: 48,000 Hz Initialized</div>
-                                <div><span class="code-success">&#10004;</span> Polyphony Buffer: 16 Voices Allocated</div>
-                                <div><span class="code-success">&#10004;</span> AI Agent Stream: Connected &bull; WebSocket OK</div>
-                                <div><span class="code-success">&#10004;</span> Memory Footprint: 18.4 MB (Zero Leaks)</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pane 4: MOBILE APPS -->
-                    <div class="service-pane" id="service-mobile" role="tabpanel">
-                        <div class="service-detail-col">
-                            <span class="service-badge-pill">&#9679; CROSS-PLATFORM PRECISION</span>
-                            <h3 class="service-headline">Native &amp; Cross-Platform Mobile Applications</h3>
-                            <p class="service-desc">
-                                We build smooth, native iOS and Android applications utilizing React Native and Flutter. 60 FPS fluid gesture controls, offline-first SQLite synchronization, and seamless cloud push architectures engineered for mobile users.
-                            </p>
-                            <div class="service-deliverables-grid">
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>iOS (Swift / React Native) &amp; Android (Kotlin)</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Offline-First Data Sync &amp; Local Persistence</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Biometric Auth (FaceID / Fingerprint) &amp; Security</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Real-Time Push Notification Engine</span>
-                                </div>
-                            </div>
-                            <div class="service-stack-wrap">
-                                <span class="service-stack-pill">React Native</span>
-                                <span class="service-stack-pill">Flutter</span>
-                                <span class="service-stack-pill">Swift</span>
-                                <span class="service-stack-pill">Kotlin</span>
-                                <span class="service-stack-pill">Firebase</span>
-                                <span class="service-stack-pill">GraphQL</span>
-                            </div>
-                            <div style="margin-top: var(--space-4);">
-                                <a href="contact.html?service=mobile" class="btn btn-primary">
-                                    Start Mobile Project <span class="arrow">&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="service-telemetry-deck">
-                            <div class="telemetry-deck-header">
-                                <div class="telemetry-deck-dots">
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                </div>
-                                <span class="telemetry-deck-status">🟢 60 FPS FLUID MOTION</span>
-                            </div>
-                            <div class="telemetry-kpis">
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">60 FPS</span>
-                                    <span class="kpi-label">Frame Rate</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">&lt; 18 MB</span>
-                                    <span class="kpi-label">App Bundle Size</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">100%</span>
-                                    <span class="kpi-label">Offline Ready</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">4.9 &#9733;</span>
-                                    <span class="kpi-label">Store Ready</span>
-                                </div>
-                            </div>
-                            <div class="telemetry-code-box">
-                                <div><span class="code-highlight">$ mobile.build</span> --release --platform=universal</div>
-                                <div><span class="code-success">&#10004;</span> iOS Target: Build 1.0.4 Verified</div>
-                                <div><span class="code-success">&#10004;</span> Android Bundle: AAB Signed</div>
-                                <div><span class="code-success">&#10004;</span> Push Notification: APNs/FCM Ready</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pane 5: UI/UX ARCHITECTURE -->
-                    <div class="service-pane" id="service-uiux" role="tabpanel">
-                        <div class="service-detail-col">
-                            <span class="service-badge-pill">&#9679; DESIGN SYSTEMS &amp; TOKENS</span>
-                            <h3 class="service-headline">UI/UX Architecture &amp; Brand Systems</h3>
-                            <p class="service-desc">
-                                Design engineered for commercial conversion. We create mathematically proportioned design token architectures, interactive Figma prototypes, and cohesive visual identities that bridge high aesthetic luxury with frictionless usability.
-                            </p>
-                            <div class="service-deliverables-grid">
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Multi-Theme Design Tokens &amp; Component Systems</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Interactive Figma Prototypes &amp; Flow Validation</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>Conversion Rate Optimization &amp; UX Research</span>
-                                </div>
-                                <div class="service-deliverable-item">
-                                    <span class="service-check-icon">&check;</span>
-                                    <span>100% Production-Accurate Design-to-Code Handoff</span>
-                                </div>
-                            </div>
-                            <div class="service-stack-wrap">
-                                <span class="service-stack-pill">Figma</span>
-                                <span class="service-stack-pill">Design Tokens</span>
-                                <span class="service-stack-pill">Storybook</span>
-                                <span class="service-stack-pill">CSS Architecture</span>
-                            </div>
-                            <div style="margin-top: var(--space-4);">
-                                <a href="contact.html?service=ui-ux" class="btn btn-primary">
-                                    Commission Product Design <span class="arrow">&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="service-telemetry-deck">
-                            <div class="telemetry-deck-header">
-                                <div class="telemetry-deck-dots">
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                    <span class="telemetry-dot"></span>
-                                </div>
-                                <span class="telemetry-deck-status">🟢 TOKEN ACCURACY 100%</span>
-                            </div>
-                            <div class="telemetry-kpis">
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">100%</span>
-                                    <span class="kpi-label">Token Coverage</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">8px</span>
-                                    <span class="kpi-label">Harmonic Grid</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">4.5:1</span>
-                                    <span class="kpi-label">Min Contrast Ratio</span>
-                                </div>
-                                <div class="telemetry-kpi-item">
-                                    <span class="kpi-val">0 px</span>
-                                    <span class="kpi-label">Handoff Deviation</span>
-                                </div>
-                            </div>
-                            <div class="telemetry-code-box">
-                                <div><span class="code-highlight">$ tokens.sync</span> --system=zerb-gold-bronze</div>
-                                <div><span class="code-success">&#10004;</span> Color Tokens: 100% Synchronized</div>
-                                <div><span class="code-success">&#10004;</span> Typography Scale: Libre Baskerville / Lato</div>
-                                <div><span class="code-success">&#10004;</span> Figma Variables: Exported to CSS</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="services-list section pt-0" id="all-capabilities">
-            <div class="container">
-                <div class="section-header reveal text-center" style="margin-bottom: var(--space-6);">
-                    <span class="section-label t-label" style="color: var(--accent); margin-bottom: var(--space-2); display: block;">ENGINEERED CAPABILITIES CATALOG</span>
-                    <h2 class="t-h1">The Six Core Disciplines</h2>
-                    <p class="t-body-lg" style="max-width: 680px; margin: var(--space-2) auto 0; color: var(--text-secondary);">
-                        Each discipline is operated as an autonomous, high-craft engineering department. Explore our technical capabilities, deliverables, and production codebases.
-                    </p>
-                </div>
-
-                <div class="editorial-bento-grid reveal-stagger">
-                    
-                    <!-- 01: Web Development -->
-                    <article class="editorial-bento-card">
-                        <div>
-                            <div class="editorial-card-header">
-                                <span class="editorial-ghost-num">01</span>
-                                <span class="editorial-category-pill">ARCHITECTURE &amp; SYSTEMS</span>
-                            </div>
-                            <h3 class="editorial-card-title">Web Development &amp; Systems Architecture</h3>
-                            <p class="editorial-card-desc">Modern web systems, reactive dashboards, headless e-commerce, and high-throughput APIs built for zero-bloat scalability and instant sub-second response times.</p>
-                            
-                            <div class="editorial-features-grid">
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Full-Stack React &amp; Next.js 15</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Role-Based Access Control (RBAC)</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Sub-Second Server-Side Rendering</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Dockerized CI/CD &amp; Redis Caching</span></div>
-                            </div>
-
-                            <div class="editorial-telemetry-badge">
-                                <span class="editorial-telemetry-label">Telemetry Guarantee</span>
-                                <span class="editorial-telemetry-val">SLA Uptime 99.99% // Median LCP &lt; 0.8s</span>
-                            </div>
-
-                            <div class="service-stack-wrap" style="margin-bottom: var(--space-4);">
-                                <span class="service-stack-pill">Next.js 15</span>
-                                <span class="service-stack-pill">React 19</span>
-                                <span class="service-stack-pill">TypeScript</span>
-                                <span class="service-stack-pill">PostgreSQL</span>
-                                <span class="service-stack-pill">Docker</span>
-                            </div>
-                        </div>
-
-                        <div class="editorial-card-actions">
-                            <a href="services/web-development.html" class="btn btn-primary btn-sm">Explore Web Showcase <span class="arrow">&rarr;</span></a>
-                            <a href="contact.html?type=web" class="btn btn-outline btn-sm">Discuss Web Project</a>
-                        </div>
-                    </article>
-
-                    <!-- 02: App Development -->
-                    <article class="editorial-bento-card">
-                        <div>
-                            <div class="editorial-card-header">
-                                <span class="editorial-ghost-num">02</span>
-                                <span class="editorial-category-pill">MOBILE PLATFORMS</span>
-                            </div>
-                            <h3 class="editorial-card-title">Mobile App Development &amp; Native Systems</h3>
-                            <p class="editorial-card-desc">Native iOS/Android applications and high-velocity Flutter cross-platform ecosystems built for 60 FPS fluidity, biometrics, and offline-first reliability.</p>
-                            
-                            <div class="editorial-features-grid">
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Cross-Platform iOS &amp; Android</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Native Swift &amp; Kotlin Engines</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Offline-First SQLite &amp; State Sync</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Push Notifications (APNs &amp; FCM)</span></div>
-                            </div>
-
-                            <div class="editorial-telemetry-badge">
-                                <span class="editorial-telemetry-label">Telemetry Guarantee</span>
-                                <span class="editorial-telemetry-val">Bundle Size -42% // 60 FPS Fluidity</span>
-                            </div>
-
-                            <div class="service-stack-wrap" style="margin-bottom: var(--space-4);">
-                                <span class="service-stack-pill">Flutter</span>
-                                <span class="service-stack-pill">React Native</span>
-                                <span class="service-stack-pill">Swift</span>
-                                <span class="service-stack-pill">Kotlin</span>
-                                <span class="service-stack-pill">SQLite</span>
-                            </div>
-                        </div>
-
-                        <div class="editorial-card-actions">
-                            <a href="services/app-development.html" class="btn btn-primary btn-sm">Explore App Showcase <span class="arrow">&rarr;</span></a>
-                            <a href="contact.html?type=app" class="btn btn-outline btn-sm">Discuss App Project</a>
-                        </div>
-                    </article>
-
-                    <!-- 03: Game Development -->
-                    <article class="editorial-bento-card">
-                        <div>
-                            <div class="editorial-card-header">
-                                <span class="editorial-ghost-num">03</span>
-                                <span class="editorial-category-pill">PHYSICS &amp; SIMULATION</span>
-                            </div>
-                            <h3 class="editorial-card-title">Game Development &amp; Physics Engines</h3>
-                            <p class="editorial-card-desc">Hardware-accelerated 2D/3D physics engines, procedural dungeon crawlers, and immersive WebGL interactive simulations built with precision mathematical models.</p>
-                            
-                            <div class="editorial-features-grid">
-                                <div class="editorial-feature-item"><span>&check;</span> <span>60 FPS Custom Physics Engines</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Procedural Roguelike Map Generation</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>WebGL &amp; HTML5 Canvas Acceleration</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Zero-Latency Sound Synthesis</span></div>
-                            </div>
-
-                            <div class="editorial-telemetry-badge">
-                                <span class="editorial-telemetry-label">Telemetry Guarantee</span>
-                                <span class="editorial-telemetry-val">Locked 60 FPS // 0ms Audio Latency</span>
-                            </div>
-
-                            <div class="service-stack-wrap" style="margin-bottom: var(--space-4);">
-                                <span class="service-stack-pill">Pygame</span>
-                                <span class="service-stack-pill">Python</span>
-                                <span class="service-stack-pill">Canvas 2D</span>
-                                <span class="service-stack-pill">WebGL</span>
-                                <span class="service-stack-pill">Web Audio DSP</span>
-                            </div>
-                        </div>
-
-                        <div class="editorial-card-actions">
-                            <a href="services/game-development.html" class="btn btn-primary btn-sm">Explore Game Showcase <span class="arrow">&rarr;</span></a>
-                            <a href="contact.html?type=game" class="btn btn-outline btn-sm">Discuss Game Project</a>
-                        </div>
-                    </article>
-
-                    <!-- 04: Graphic Design -->
-                    <article class="editorial-bento-card">
-                        <div>
-                            <div class="editorial-card-header">
-                                <span class="editorial-ghost-num">04</span>
-                                <span class="editorial-category-pill">BRAND &amp; VISUAL IDENTITY</span>
-                            </div>
-                            <h3 class="editorial-card-title">Graphic Design &amp; Brand Systems</h3>
-                            <p class="editorial-card-desc">Cohesive vector identity systems, creative digital compositing, historical archival photo restoration, and 3D marketing mockups crafted with Adobe Certified mastery.</p>
-                            
-                            <div class="editorial-features-grid">
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Comprehensive Vector Brand Systems</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Archival Photo Reconstruction</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Commercial Retouching &amp; Grading</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Print, Packaging &amp; 3D Mockups</span></div>
-                            </div>
-
-                            <div class="editorial-telemetry-badge">
-                                <span class="editorial-telemetry-label">Telemetry Guarantee</span>
-                                <span class="editorial-telemetry-val">Adobe Certified // 100% Vector Scalability</span>
-                            </div>
-
-                            <div class="service-stack-wrap" style="margin-bottom: var(--space-4);">
-                                <span class="service-stack-pill">Photoshop</span>
-                                <span class="service-stack-pill">Illustrator</span>
-                                <span class="service-stack-pill">Adobe Certified</span>
-                                <span class="service-stack-pill">Figma</span>
-                            </div>
-                        </div>
-
-                        <div class="editorial-card-actions">
-                            <a href="services/graphic-design.html" class="btn btn-primary btn-sm">Explore Studio (Before/After) <span class="arrow">&rarr;</span></a>
-                            <a href="contact.html?type=graphic" class="btn btn-outline btn-sm">Discuss Design Project</a>
-                        </div>
-                    </article>
-
-                    <!-- 05: Video Editing -->
-                    <article class="editorial-bento-card">
-                        <div>
-                            <div class="editorial-card-header">
-                                <span class="editorial-ghost-num">05</span>
-                                <span class="editorial-category-pill">MOTION &amp; CINEMATIC</span>
-                            </div>
-                            <h3 class="editorial-card-title">Video Editing &amp; Motion Design</h3>
-                            <p class="editorial-card-desc">High-impact brand commercial promos, SaaS product UI walkthroughs, precision DaVinci color grading, and viral short-form retention architectures.</p>
-                            
-                            <div class="editorial-features-grid">
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Commercial Promos &amp; Brand Launches</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Product UI &amp; Motion Graphics</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>HDR Color Science &amp; DaVinci Resolve</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Sound Design, Foley &amp; Audio Mixing</span></div>
-                            </div>
-
-                            <div class="editorial-telemetry-badge">
-                                <span class="editorial-telemetry-label">Telemetry Guarantee</span>
-                                <span class="editorial-telemetry-val">4K ProRes Delivery // Frame-Accurate Cuts</span>
-                            </div>
-
-                            <div class="service-stack-wrap" style="margin-bottom: var(--space-4);">
-                                <span class="service-stack-pill">Premiere Pro</span>
-                                <span class="service-stack-pill">After Effects</span>
-                                <span class="service-stack-pill">DaVinci Resolve</span>
-                                <span class="service-stack-pill">Motion Design</span>
-                            </div>
-                        </div>
-
-                        <div class="editorial-card-actions">
-                            <a href="services/video-editing.html" class="btn btn-primary btn-sm">Explore Video Showcase <span class="arrow">&rarr;</span></a>
-                            <a href="contact.html?type=video" class="btn btn-outline btn-sm">Discuss Video Project</a>
-                        </div>
-                    </article>
-
-                    <!-- 06: UI/UX Architecture -->
-                    <article class="editorial-bento-card">
-                        <div>
-                            <div class="editorial-card-header">
-                                <span class="editorial-ghost-num">06</span>
-                                <span class="editorial-category-pill">PRODUCT ARCHITECTURE</span>
-                            </div>
-                            <h3 class="editorial-card-title">UI/UX Architecture &amp; Product Design</h3>
-                            <p class="editorial-card-desc">Mathematically proportioned design token architectures, dense SaaS workstation UX, interactive Figma prototypes, and conversion-optimized checkout funnels.</p>
-                            
-                            <div class="editorial-features-grid">
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Multi-Theme Design Token Systems</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>High-Density SaaS Dashboard UX</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>Interactive Figma Flow Prototyping</span></div>
-                                <div class="editorial-feature-item"><span>&check;</span> <span>100% Production-Accurate Handoff</span></div>
-                            </div>
-
-                            <div class="editorial-telemetry-badge">
-                                <span class="editorial-telemetry-label">Telemetry Guarantee</span>
-                                <span class="editorial-telemetry-val">WCAG AA Compliant // Zero Handoff Drift</span>
-                            </div>
-
-                            <div class="service-stack-wrap" style="margin-bottom: var(--space-4);">
-                                <span class="service-stack-pill">Figma</span>
-                                <span class="service-stack-pill">Design Tokens</span>
-                                <span class="service-stack-pill">UX Research</span>
-                                <span class="service-stack-pill">Storybook</span>
-                            </div>
-                        </div>
-
-                        <div class="editorial-card-actions">
-                            <a href="services/ui-ux-design.html" class="btn btn-primary btn-sm">Explore UI/UX Showcase <span class="arrow">&rarr;</span></a>
-                            <a href="contact.html?type=uiux" class="btn btn-outline btn-sm">Discuss UI/UX Project</a>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Final CTA -->
-        <section class="section bg-surface">
-            <div class="container">
-                <div class="cta-wrapper text-center reveal">
-                    <h2 class="t-display">Ready to build something extraordinary?</h2>
-                    <p class="t-body-lg mt-4 mb-6">Let's turn your vision into reality. We're ready for our next challenge.</p>
-                    <a href="contact.html" class="btn btn-primary btn-lg">Start a project <span class="arrow">→</span></a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <a href="index.html" class="brand-logo footer-logo" style="font-size: 1.5rem;">ZERB</a>
-                    <p class="footer-brand-text">A software house that designs, engineers, and ships digital products. From concept to launch and beyond.</p>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Navigate</h3>
-                    <div class="footer-links-list">
-                        <a href="work.html">Work</a>
-                        <a href="services.html">Services</a>
-                        <a href="about.html">About</a>
-                        <a href="contact.html">Contact</a>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Connect</h3>
-                    <div class="footer-links-list">
-                        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2024 – 2026 ZERB. All rights reserved.</p>
-                <p>Designed & built by ZERB.</p>
-            </div>
-        </div>
-    </footer>
-
-
-
-    <!-- GSAP & Lenis -->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
-    <!-- Core & Animations -->
-    <script src="js/portfolio-interactive.js?v=3.0"></script>
-    <script src="js/core.js?v=3.0"></script>
-    <script src="js/animations.js?v=3.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="js/core.js?v=5.0" defer></script>
+  <script src="js/animations.js?v=5.0" defer></script>
+  <script src="js/portfolio-interactive.js?v=5.0" defer></script>
 </body>
 </html>

@@ -1,279 +1,303 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZERB — About</title>
-    <meta name="description" content="We build things that matter. ZERB's story and philosophy.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
-    <link rel="stylesheet" href="css/design-system.css?v=3.0">
-    <link rel="stylesheet" href="css/components.css?v=3.0">
-    <link rel="stylesheet" href="css/layout.css?v=3.0">
-    <link rel="stylesheet" href="css/pages/about.css?v=3.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Atelier &amp; Credentials — ZERB</title>
+  <meta name="description" content="Inside ZERB: founded by Adeel Abbasi. Our philosophy, engineering quality standards, verified Adobe certification, and distributed architecture pedigree.">
+  <meta name="theme-color" content="#0A0806">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0806' stroke='%23C89D6C' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='bold' font-size='32' fill='%23DFBA8F'%3EZ%3C/text%3E%3C/svg%3E">
 
-    <meta name="theme-color" content="#0C0A09">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta property="og:title" content="ZERB — Premium Software House">
-    <meta property="og:description" content="We engineer digital products that move industries.">
-    <meta property="og:image" content="/og-image.jpg">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;700&family=Lato:wght@300;400;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- Three.js for WebGL Effects -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="stylesheet" href="css/design-system.css?v=5.0">
+  <link rel="stylesheet" href="css/layout.css?v=5.0">
+  <link rel="stylesheet" href="css/components.css?v=5.0">
+  <link rel="stylesheet" href="css/pages/about.css?v=5.0">
 </head>
-<body data-barba="wrapper">
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-    <!-- Page Transition Overlay -->
-    <div class="page-transition-overlay">
-        <div class="page-transition-logo">ZERB</div>
+  <!-- Floating Architectural Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-brand-group">
+        <a href="index.html" class="brand-logo" aria-label="ZERB Home">ZERB</a>
+        <span class="badge-status" id="nav-status-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Accepting Q1 Projects
+        </span>
+      </div>
+
+      <nav class="nav-links-desktop" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="work.html" class="nav-link">Work</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link" aria-current="page">About</a>
+        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer" class="nav-github-pill" aria-label="ZERB GitHub Repositories">
+          <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GitHub</span>
+          <span class="repo-count">21+</span>
+        </a>
+        <a href="contact.html" class="btn btn-primary btn-contact-nav" data-magnetic>
+          Start a project <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
     </div>
+  </header>
 
-    <div class="scroll-progress" aria-hidden="true"></div>
-    
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-        <div class="container nav-inner">
-            <a href="index.html" class="brand-logo">ZERB</a>
-            <div class="nav-links-desktop">
-                <a href="work.html" class="nav-link">Work</a>
-                <a href="services.html" class="nav-link">Services</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="contact.html" class="btn btn-primary btn-contact-nav">Start a project <span class="arrow">→</span></a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-            </button>
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+    <ul class="mobile-menu-links">
+      <li><a href="index.html" class="mobile-menu-link"><span>Home</span><span>01</span></a></li>
+      <li><a href="work.html" class="mobile-menu-link"><span>Work</span><span>02</span></a></li>
+      <li><a href="services.html" class="mobile-menu-link"><span>Services</span><span>03</span></a></li>
+      <li><a href="about.html" class="mobile-menu-link" aria-current="page"><span>About</span><span>04</span></a></li>
+      <li><a href="contact.html" class="mobile-menu-link"><span>Start a Project</span><span>&rarr;</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <!-- 1. ARCHITECTURAL ATELIER HERO + KPI LEDGER -->
+    <section class="about-hero">
+      <img src="assets/images/studio-v5/atelier-manifesto.jpg" alt="" class="about-hero-bg" data-parallax="0.12" fetchpriority="high" width="1920" height="1080" aria-hidden="true">
+      <div class="about-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="about-hero-inner">
+          <span class="section-label">About ZERB Engineering Atelier</span>
+          <h1 class="t-hero">We build systems that <em class="gold">endure.</em></h1>
+          <p class="t-body-lg hero-text">
+            ZERB is an independent product design and software engineering atelier obsessed with structural craftsmanship, verifiable reliability, and unmistakable visual authority.
+          </p>
         </div>
-    </nav>
-    <div class="mobile-overlay" id="mobile-overlay"></div>
-    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile menu">
-        <ul class="mobile-menu-links">
-            <li><a href="work.html" class="mobile-menu-link">Work</a></li>
-            <li><a href="services.html" class="mobile-menu-link">Services</a></li>
-            <li><a href="about.html" class="mobile-menu-link">About</a></li>
-            <li><a href="contact.html" class="mobile-menu-link">Contact</a></li>
-        </ul>
-    </div>
+      </div>
 
-    <main id="main-content">
-        <!-- Hero Section -->
-        <section class="section about-hero reveal">
-            <div class="container">
-                <h1 class="t-display">We build things that matter.</h1>
-                <p class="t-body-lg hero-text">ZERB was founded on a simple belief: design and engineering should never be separate. We are a small team of practitioners dedicated to crafting digital products with intention and care.</p>
-            </div>
-        </section>
-
-        <!-- Philosophy Section -->
-        <section class="section philosophy-section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label t-label">01 // Philosophy</span>
-                </div>
-                <div class="philosophy-list reveal-stagger">
-                    <div class="philosophy-item reveal">
-                        <h2 class="t-h2 philosophy-quote">Technology should serve people, not the other way around.</h2>
-                    </div>
-                    <div class="divider reveal"></div>
-                    <div class="philosophy-item reveal">
-                        <h2 class="t-h2 philosophy-quote">Good design is invisible. Great design is unforgettable.</h2>
-                    </div>
-                    <div class="divider reveal"></div>
-                    <div class="philosophy-item reveal">
-                        <h2 class="t-h2 philosophy-quote">We'd rather build one exceptional product than ten mediocre ones.</h2>
-                    </div>
-                    <div class="divider reveal"></div>
-                    <div class="philosophy-item reveal">
-                        <h2 class="t-h2 philosophy-quote">Speed without quality is just velocity in the wrong direction.</h2>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- How We Work Section -->
-        <section class="section how-we-work-section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label t-label">02 // How We Work</span>
-                </div>
-                <div class="grid-2 reveal-stagger">
-                    <div class="reveal">
-                        <h2 class="t-h2">Direct and focused.</h2>
-                    </div>
-                    <div class="reveal">
-                        <p class="t-body-lg editorial-text">We believe in small, focused teams. You won't find layers of project managers or account executives between you and the people building your product. When you work with us, you communicate directly with the designers and engineers doing the work. This cuts through the noise, ensures nothing gets lost in translation, and allows us to move fast while maintaining absolute clarity.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Standards Section -->
-        <section class="section standards-section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label t-label">03 // Standards</span>
-                </div>
-                <div class="grid-2 reveal-stagger">
-                    <div class="reveal">
-                        <h3 class="t-h3">Code Quality</h3>
-                        <p class="t-body">We write maintainable, scalable, and clean code. We don't cut corners that will cost you tomorrow.</p>
-                    </div>
-                    <div class="reveal">
-                        <h3 class="t-h3">Design Craft</h3>
-                        <p class="t-body">Every pixel serves a purpose. We obsess over typography, spacing, and the micro-interactions that make a product feel alive.</p>
-                    </div>
-                    <div class="reveal">
-                        <h3 class="t-h3">Honest Communication</h3>
-                        <p class="t-body">We tell you what you need to hear, not what you want to hear. Transparency builds trust.</p>
-                    </div>
-                    <div class="reveal">
-                        <h3 class="t-h3">Shipping on Time</h3>
-                        <p class="t-body">We respect deadlines. When we commit to a timeline, we deliver.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Leadership & Verified Credentials Section -->
-        <section class="section leadership-section">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label t-label">04 // Leadership & Pedigree</span>
-                    <h2 class="t-h2 mt-2">Engineered with conviction.</h2>
-                </div>
-
-                <div class="founder-card reveal">
-                    <div class="founder-avatar-wrap">
-                        <img src="assets/images/profile/adeel-profile.jpg" alt="Adeel Abbasi — Founder & Lead Engineer at ZERB" class="founder-avatar">
-                    </div>
-                    <div class="founder-meta">
-                        <span class="founder-role">Founder & Principal Engineer</span>
-                        <h3 class="founder-name">Adeel Abbasi</h3>
-                        <p class="founder-bio">Full-stack software architect, graphics engineer, and Adobe Certified Professional. With deep experience across distributed systems, DSP audio architectures, cross-platform mobile development, and real-time WebSockets, Adeel leads ZERB with an uncompromising commitment to code performance, architectural clarity, and visual impact.</p>
-                        <div class="founder-tags">
-                            <span class="tech-tag">Systems Architecture</span>
-                            <span class="tech-tag">Full-Stack Web</span>
-                            <span class="tech-tag">Flutter / BLoC</span>
-                            <span class="tech-tag">FastAPI & Python</span>
-                            <span class="tech-tag">WebGL / Three.js</span>
-                            <span class="tech-tag">Adobe Certified Expert</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="credentials-grid reveal-stagger">
-                    <!-- Adobe Certified Professional -->
-                    <div class="credential-card">
-                        <div class="credential-preview" style="background: linear-gradient(135deg, #140F0B 0%, #0A0806 100%); flex-direction: column; gap: var(--space-3); border-bottom: 1px solid var(--glass-border); padding: var(--space-6);">
-                            <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--accent-subtle); border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--accent); box-shadow: 0 0 20px var(--accent-glow);">
-                                &#10003;
-                            </div>
-                            <span style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700;">OFFICIAL ACCREDITATION</span>
-                            <span style="font-family: var(--font-headline); font-size: 1.25rem; font-weight: 700; color: #fff; text-align: center;">Adobe Certified Professional</span>
-                            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary);">Visual Design &bull; Adobe Photoshop</span>
-                        </div>
-                        <div class="credential-info">
-                            <div>
-                                <span class="credential-badge">Verified Industry Standard</span>
-                                <h4 class="credential-title">Visual Design using Adobe Photoshop</h4>
-                                <p class="credential-issuer">Verified by Certiport &amp; Adobe Systems Inc.</p>
-                            </div>
-                            <a href="https://www.credly.com/badges/8c8cb7a7-d1cb-4e94-8255-a2f260451cf4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self: flex-start; margin-top: var(--space-3);">Verify on Credly &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- Systems & AI Engineering Credentials -->
-                    <div class="credential-card">
-                        <div class="credential-preview" style="background: linear-gradient(135deg, #140F0B 0%, #0A0806 100%); flex-direction: column; gap: var(--space-3); border-bottom: 1px solid var(--glass-border); padding: var(--space-6);">
-                            <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--accent-subtle); border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--accent); box-shadow: 0 0 20px var(--accent-glow);">
-                                &#9889;
-                            </div>
-                            <span style="font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700;">SYSTEMS RESEARCH</span>
-                            <span style="font-family: var(--font-headline); font-size: 1.25rem; font-weight: 700; color: #fff; text-align: center;">Advanced Systems &amp; AI Engineering</span>
-                            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary);">Capital University of Science &amp; Technology</span>
-                        </div>
-                        <div class="credential-info">
-                            <div>
-                                <span class="credential-badge">Academic &amp; Systems Specialization</span>
-                                <h4 class="credential-title">Distributed Systems &amp; Low-Latency Architecture</h4>
-                                <p class="credential-issuer">Specialization in Web Audio DSP, Full-Duplex WebSockets &amp; First-Principle Engineering</p>
-                            </div>
-                            <a href="work.html" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: var(--space-3);">Explore Systems Work &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- What We're Looking For Section -->
-        <section class="section looking-for-section bg-surface">
-            <div class="container">
-                <div class="section-header reveal">
-                    <span class="section-label t-label">05 // Who We Partner With</span>
-                </div>
-                <div class="looking-for-content reveal">
-                    <h2 class="t-h2">We look for ambitious founders tackling complex problems. We want to build products that will actually be used, loved, and remembered.</h2>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="section cta-section">
-            <div class="container text-center reveal">
-                <h2 class="t-h2">If this sounds like your kind of team, let's talk.</h2>
-                <div class="cta-actions">
-                    <a href="contact.html" class="btn btn-primary btn-lg">Start a project <span class="arrow">→</span></a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer" role="contentinfo">
+      <div class="studio-kpi-bar" aria-label="Studio Pedigree Metrics">
         <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <a href="index.html" class="brand-logo footer-logo" style="font-size: 1.5rem;">ZERB</a>
-                    <p class="footer-brand-text">A software house that designs, engineers, and ships digital products. From concept to launch and beyond.</p>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Navigate</h3>
-                    <div class="footer-links-list">
-                        <a href="work.html">Work</a>
-                        <a href="services.html">Services</a>
-                        <a href="about.html">About</a>
-                        <a href="contact.html">Contact</a>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="footer-heading">Connect</h3>
-                    <div class="footer-links-list">
-                        <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    </div>
-                </div>
+          <div class="studio-kpi-strip">
+            <div class="studio-kpi-card">
+              <div class="studio-kpi-val">21+</div>
+              <div class="studio-kpi-label">Public Repositories</div>
             </div>
-            <div class="footer-bottom">
-                <p>© 2024 – 2026 ZERB. All rights reserved.</p>
-                <p>Designed & built by ZERB.</p>
+            <div class="studio-kpi-card">
+              <div class="studio-kpi-val">3.74 / 4.00</div>
+              <div class="studio-kpi-label">CUST AI Honors GPA</div>
             </div>
+            <div class="studio-kpi-card">
+              <div class="studio-kpi-val">Adobe Pro</div>
+              <div class="studio-kpi-label">Verified Design Cert</div>
+            </div>
+            <div class="studio-kpi-card">
+              <div class="studio-kpi-val">100%</div>
+              <div class="studio-kpi-label">Full Client IP Transfer</div>
+            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- GSAP & Lenis -->
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
-    <!-- Core & Animations -->
-    <script src="js/core.js?v=2.1"></script>
-    <script src="js/animations.js?v=2.1"></script>
+    <!-- 2. PHILOSOPHY HAIRLINE GRID -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">01 // Engineering Philosophy</span>
+          <h2 class="t-h1">Principles etched into <em class="gold">every</em> commit.</h2>
+        </div>
+
+        <div class="philosophy-list reveal-stagger">
+          <article class="philosophy-item">
+            <span class="philosophy-index">TENET 01</span>
+            <h3 class="philosophy-quote">Technology should serve people with quiet precision, never overwhelm them with friction.</h3>
+          </article>
+          <article class="philosophy-item">
+            <span class="philosophy-index">TENET 02</span>
+            <h3 class="philosophy-quote">Good design stays out of the way. Great systems feel inevitable the moment you touch them.</h3>
+          </article>
+          <article class="philosophy-item">
+            <span class="philosophy-index">TENET 03</span>
+            <h3 class="philosophy-quote">We would rather ship one resilient flagship platform than ten brittle prototypes.</h3>
+          </article>
+          <article class="philosophy-item">
+            <span class="philosophy-index">TENET 04</span>
+            <h3 class="philosophy-quote">Velocity without strict architectural contracts is just technical debt accelerating faster.</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW WE OPERATE & STANDARDS -->
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="approach-layout mb-8">
+          <div class="reveal">
+            <span class="section-label">02 // How We Operate</span>
+            <h2 class="t-h1">Direct, principal-led, and <em class="gold">transparent.</em></h2>
+          </div>
+
+          <div class="reveal">
+            <p class="editorial-text">
+              We operate as a tight, high-craft engineering atelier. You will never face layers of account executives playing telephone between your strategic intent and the codebase.
+            </p>
+            <p class="editorial-text">
+              When you partner with ZERB, you collaborate directly with the architects drafting your relational schema, engineering the token hierarchy, and verifying daily staging builds.
+            </p>
+          </div>
+        </div>
+
+        <div class="standards-grid reveal-stagger">
+          <article class="standard-card">
+            <span class="standard-num">01</span>
+            <h3>Code Cleanliness</h3>
+            <p>Typed boundaries, zero unused styles, modular blueprints, and semantic HTML5 so internal teams onboard smoothly.</p>
+          </article>
+          <article class="standard-card">
+            <span class="standard-num">02</span>
+            <h3>Design Restraint</h3>
+            <p>Typographic authority, calibrated motion physics, and WCAG 2.1 AA legibility take priority over gimmicky noise.</p>
+          </article>
+          <article class="standard-card">
+            <span class="standard-num">03</span>
+            <h3>Radical Honesty</h3>
+            <p>Transparent milestone windows, honest latency bounds, and proactive clarity whenever architectural tradeoffs arise.</p>
+          </article>
+          <article class="standard-card">
+            <span class="standard-num">04</span>
+            <h3>Verified Shipping</h3>
+            <p>Headless multi-viewport verification, zero console warnings, and working weekly previews before invoices close.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEADERSHIP PROFILE & VERIFIED CREDENTIALS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">03 // Leadership &amp; Pedigree</span>
+          <h2 class="t-h1">Engineered with <em class="gold">conviction.</em></h2>
+        </div>
+
+        <article class="founder-card reveal">
+          <div class="fiducial-frame">
+            <div class="founder-avatar-wrap curtain-media">
+              <img src="assets/images/profile/adeel-profile.jpg" alt="Adeel Abbasi — Founder and Principal Systems Architect at ZERB" class="founder-avatar" width="400" height="500">
+            </div>
+          </div>
+
+          <div>
+            <span class="founder-role">Founder &amp; Principal Systems Architect</span>
+            <h3 class="founder-name">Adeel Abbasi</h3>
+            <p class="founder-bio">
+              Full-stack software architect, AI engineering undergraduate (CUST '29, 3.74 GPA), and Adobe Certified Visual Designer. Across Web Audio DSP engines, modular Flask/FastAPI APIs, cross-platform Flutter systems, and interactive 3D WebGL experiences, Adeel leads ZERB with an uncompromising standard for measurable performance and editorial craft.
+            </p>
+            <div class="founder-tags">
+              <span class="tech-tag">Systems Architecture</span>
+              <span class="tech-tag">Full-Stack Web</span>
+              <span class="tech-tag">Flutter / BLoC</span>
+              <span class="tech-tag">FastAPI &amp; Python</span>
+              <span class="tech-tag">WebGL / Three.js</span>
+              <span class="tech-tag">Adobe Certified Professional</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="credentials-grid reveal-stagger">
+          <article class="credential-item">
+            <span class="credential-badge">ADOBE &bull; CERTIPORT VERIFIED</span>
+            <h4 class="credential-title">Visual Design using Adobe Photoshop</h4>
+            <p class="credential-issuer">Officially verified by Certiport &amp; Adobe Systems Inc. across photographic archival restoration, high-precision compositing, and commercial visual production.</p>
+            <a href="https://www.credly.com/badges/8c8cb7a7-d1cb-4e94-8255-a2f260451cf4" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="align-self: flex-start;">
+              Verify Badge on Credly <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <article class="credential-item">
+            <span class="credential-badge">CUST &bull; B.S. ARTIFICIAL INTELLIGENCE</span>
+            <h4 class="credential-title">Distributed Systems &amp; Low-Latency Architecture</h4>
+            <p class="credential-issuer">3.74/4.00 Honors GPA paired with 21+ public repositories covering Web Audio DSP engines, C++11 cryptography, FastAPI pipelines, and applied AI optimization.</p>
+            <a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="align-self: flex-start;">
+              Inspect 21+ GitHub Repos <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MONUMENTAL PARTNER & CTA BAND -->
+    <section class="partner-cta-band bg-surface">
+      <div class="container reveal">
+        <span class="section-label">Ideal Partnerships</span>
+        <h2 class="t-display">Building something meant to <em class="gold">stand apart?</em></h2>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-primary btn-lg" data-magnetic>Start a Project <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="work.html" class="btn btn-outline btn-lg" data-cursor="VIEW WORK">Inspect Selected Work</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Monumental Studio Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo">ZERB</a>
+          <p class="footer-brand-text">Independent Software Engineering Atelier &amp; Digital Product Studio building permanent, inspectable infrastructure with complete IP ownership.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Selected Work</a></li>
+            <li><a href="services.html">Services Directory</a></li>
+            <li><a href="about.html">About Studio</a></li>
+            <li><a href="contact.html">Start a Project</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Capabilities</h4>
+          <ul class="footer-links-list">
+            <li><a href="services/web-development.html">Web Development</a></li>
+            <li><a href="services/app-development.html">App Development</a></li>
+            <li><a href="services/game-development.html">Game Development</a></li>
+            <li><a href="services/ui-ux-design.html">UI/UX Architecture</a></li>
+            <li><a href="services/graphic-design.html">Graphic Design</a></li>
+            <li><a href="services/video-editing.html">Video Production</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Connect</h4>
+          <ul class="footer-links-list">
+            <li><a href="https://github.com/adeelabbasi111" target="_blank" rel="noopener noreferrer">GitHub (21+ Repos)</a></li>
+            <li><a href="https://www.linkedin.com/in/adeelabbasi111/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://wa.me/923215773211" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+            <li><a href="mailto:adeelabbasipersonal@gmail.com">adeelabbasipersonal@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-massive-text" aria-hidden="true">ZERB</div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ZERB Studio &mdash; Adeel Abbasi. All rights reserved.</span>
+      <span>Engineered from First Principles &bull; UTC+5</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="js/core.js?v=5.0" defer></script>
+  <script src="js/animations.js?v=5.0" defer></script>
 </body>
 </html>
